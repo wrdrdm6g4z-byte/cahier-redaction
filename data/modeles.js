@@ -3552,6 +3552,182 @@ On en déduit que la suite de matrices-lignes $(V_n)_{n\in\N}$ ne converge pas.
 On en déduit que la chaîne de Markov $(X_n)_{n\in\N}$ ne converge pas`,
     },
     {
+      id: 'markov-ordre-2-matrice-transition',
+      ajoute: '2026-11-29',
+      domaine: 'probabilites',
+      chapitre: 'Chaînes de Markov',
+      titre: 'Écrire la matrice de transition d\'un graphe probabiliste d\'ordre 2',
+      motsCles: ['chaîne de Markov', 'graphe probabiliste', 'ordre 2', 'matrice de transition', 'stochastique', 'paramétrer', 'V_n'],
+      source: 'Cours, chapitre 6, 6.4',
+      corps: String.raw`Soit $\mathcal{G}=(\mathcal{S},\mathcal{A},p)$ un graphe probabiliste d'ordre 2.
+On suppose que $\mathcal{S}=\ent{1}{2}$.
+Soit $M$ la matrice de transition associée à $\mathcal{G}$.
+Alors, $M$ est stochastique et carrée d'ordre 2.
+Donc, on dispose de $(a,b,c,d)\in\R^4$ tel que :
+$$M=\begin{pmatrix}a&b\\c&d\end{pmatrix}$$
+$$\text{et }a+b=1\text{ et }c+d=1$$
+$$\text{et }a\geqslant0\text{ et }b\geqslant0\text{ et }c\geqslant0\text{ et }d\geqslant0$$
+Donc :
+$$M=\begin{pmatrix}a&1-a\\c&1-c\end{pmatrix}\quad\text{et}\quad(a,c)\in[0,1]^2$$
+Soit $(X_n)_{n\in\N}$ une chaîne de Markov associée à $M$.
+Pour tout $n\in\N$, on note $V_n$ la matrice ligne de taille 2 définie par :
+$$V_n=\bigl(\P(X_n=1)\ \ \P(X_n=2)\bigr)$$`,
+    },
+    {
+      id: 'markov-convergence-m2-egal-m',
+      ajoute: '2026-11-29',
+      domaine: 'probabilites',
+      chapitre: 'Chaînes de Markov',
+      titre: 'Montrer qu\'une chaîne de Markov est convergente quand $M^2=M$',
+      motsCles: ['chaîne de Markov', 'convergente', 'convergence', 'M^2=M', 'récurrence', 'V_n=V_0M^n', 'suite constante', 'ordre 2'],
+      source: 'Cours, chapitre 6, 6.4 (1er cas, 1er sous-cas)',
+      corps: String.raw`Soit $(X_n)_{n\in\N}$ une chaîne de Markov associée à $M$.
+Pour tout $n\in\N$, on note $V_n$ la matrice ligne de taille 2 définie par :
+$$V_n=\bigl(\P(X_n=1)\ \ \P(X_n=2)\bigr)$$
+
+!! • **1er cas** : $a=0$ — * **1er sous-cas** : $c=0$
+
+Alors,
+$$M=\begin{pmatrix}0&1\\0&1\end{pmatrix}$$
+
+Un calcul immédiat (non détaillé ici) nous donne que :
+[[$(X_n)_{n\in\N}$ possède une unique loi stationnaire qui est $(0\ \ 1)$.]]
+De plus, $M^2=M$.
+Donc, à l'aide d'un raisonnement par récurrence immédiat (non détaillé ici), on montre que, pour tout $n\in\N^*$ $M^n=M$.
+Ainsi, $\forall n\in\N^*$, $V_n=V_0M^n=V_0M$.
+Ainsi, [[la chaîne de Markov $(X_n)_{n\in\N}$ est convergente]] (la suite $(V_n)_{n\in\N^*}$ est même constante).`,
+    },
+    {
+      id: 'markov-convergence-m2-egal-i2',
+      ajoute: '2026-11-29',
+      domaine: 'probabilites',
+      chapitre: 'Chaînes de Markov',
+      titre: 'Étudier la convergence d\'une chaîne de Markov quand $M^2=I_2$, selon la loi initiale',
+      motsCles: ['chaîne de Markov', 'convergente', 'non convergente', 'convergence', 'M^2=I_2', 'loi initiale', 'disjonction des cas', 'X_{2n}', 'X_{2n+1}', 'suites extraites', 'ordre 2'],
+      source: 'Cours, chapitre 6, 6.4 (1er cas, 2ème sous-cas)',
+      corps: String.raw`Soit $(X_n)_{n\in\N}$ une chaîne de Markov associée à $M$.
+Pour tout $n\in\N$, on note $V_n$ la matrice ligne de taille 2 définie par :
+$$V_n=\bigl(\P(X_n=1)\ \ \P(X_n=2)\bigr)$$
+
+!! • **1er cas** : $a=0$ — * **2ème sous-cas** : $c=1$
+
+Alors,
+$$M=\begin{pmatrix}0&1\\1&0\end{pmatrix}$$
+
+Un calcul immédiat (non détaillé ici) nous donne que :
+[[$(X_n)_{n\in\N}$ possède une unique loi stationnaire qui est $(1/2\ \ 1/2)$.]]
+Or, $M^2=I_2$.
+Donc, pour tout $n\in\N$, $M^{2n}=I_2$ et $M^{2n+1}=M$.
+Or, pour tout $n\in\N$, $V_n=V_0M^n$.
+Donc, pour tout $n\in\N$, $V_{2n}=V_0$ et $V_{2n+1}=V_0M$.
+Or, $V_0\in M_{1,2}(\R)$.
+Donc, on dispose de $(x_0,y_0)\in\R^2$ tel que $V_0=(x_0\ \ y_0)$
+Donc, pour tout $n\in\N$, $V_{2n}=(x_0\ \ y_0)$ et $V_{2n+1}=(y_0\ \ x_0)$.
+Raisonnons par disjonction des cas :
+
+!! $\triangleleft$ **1er sous-sous-cas** : $x_0=y_0$.
+
+Alors, pour tout $n\in\N$, $V_{2n}=V_{2n+1}=V_0$.
+Donc, pour tout $n\in\N$, $V_n=V_0$.
+Ainsi, [[la chaîne de Markov $(X_n)_{n\in\N}$ est convergente]] (la suite $(V_n)_{n\in\N^*}$ est même constante).
+
+!! $\triangleleft$ **2ème sous-sous-cas** : $x_0\neq y_0$.
+
+On a : pour tout $n\in\N$, $V_{2n}=(x_0\ \ y_0)$ et $V_{2n+1}=(y_0\ \ x_0)$.
+De plus, pour tout $n\in\N$, $\P(X_{2n}=1)=x_0$ et $\P(X_{2n+1}=1)=y_0$.
+Donc, $\lim\limits_{n\to+\infty}\P(X_{2n}=1)=x_0$ et $\lim\limits_{n\to+\infty}\P(X_{2n+1}=1)=y_0$.
+Donc, $\lim\limits_{n\to+\infty}\P(X_{2n}=1)\neq\lim\limits_{n\to+\infty}\P(X_{2n+1}=1)$.
+Donc, par théorème, la suite $\bigl(\P(X_n=1)\bigr)_{n\in\N}$ ne converge pas.
+Donc, la suite $(V_n)_{n\in\N}$ ne converge pas.
+Donc, [[la chaîne de Markov $(X_n)_{n\in\N}$ n'est pas convergente.]]`,
+    },
+    {
+      id: 'markov-convergence-diagonalisable',
+      ajoute: '2026-11-29',
+      domaine: 'probabilites',
+      chapitre: 'Chaînes de Markov',
+      titre: 'Montrer qu\'une chaîne de Markov est convergente : $M$ diagonalisable et $-1\\notin\\Sp(M)$',
+      motsCles: ['chaîne de Markov', 'convergente', 'convergence', 'diagonalisable', 'valeur propre', 'spectre', '-1', 'matrice triangulaire', 'valeurs propres distinctes', 'ordre 2', 'condition suffisante'],
+      source: 'Cours, chapitre 6, 6.4 (2ème cas, 3ème sous-cas)',
+      corps: String.raw`Soit $(X_n)_{n\in\N}$ une chaîne de Markov associée à $M$.
+
+!! • **2ème cas** : $a=1$ — * **3ème sous-cas** : $c\in\,]0,1[$
+
+Alors,
+$$M=\begin{pmatrix}1&0\\c&1-c\end{pmatrix}$$
+
+Un calcul immédiat (non détaillé ici) nous donne que :
+[[$(X_n)_{n\in\N}$ possède une unique loi stationnaire qui est $(1\ \ 0)$.]]
+$M$ est une matrice triangulaire dont les coefficients diagonaux sont $1$ et $1-c$.
+Donc, par théorème, $\Sp(M)=\{1;1-c\}$.
+De plus, $c\neq0$.
+Donc, $1-c\neq1$.
+Donc, $M$ est une matrice carrée d'ordre 2 possédant 2 valeurs propres distinctes.
+Donc, par théorème, $M$ est diagonalisable.
+De plus, $1\neq-1$ et $1-c\neq-1$ (car $c<1$).
+Donc, $M$ est diagonalisable et $-1\notin\Sp(M)$.
+Donc, par théorème, [[la chaine de Markov est convergente.]]`,
+    },
+    {
+      id: 'markov-convergence-coefficients-positifs',
+      ajoute: '2026-11-29',
+      domaine: 'probabilites',
+      chapitre: 'Chaînes de Markov',
+      titre: 'Montrer qu\'une chaîne de Markov est convergente : coefficients de $M$ strictement positifs',
+      motsCles: ['chaîne de Markov', 'convergente', 'convergence', 'coefficients strictement positifs', 'ordre 2', 'condition suffisante'],
+      source: 'Cours, chapitre 6, 6.4 (3ème cas, 3ème sous-cas)',
+      corps: String.raw`Soit $(X_n)_{n\in\N}$ une chaîne de Markov associée à $M$.
+
+!! • **3ème cas** : $a\in\,]0,1[$ — * **3ème sous-cas** : $c\in\,]0,1[$
+
+Alors,
+$$M=\begin{pmatrix}a&1-a\\c&1-c\end{pmatrix}$$
+
+Un calcul immédiat (non détaillé ici) nous donne que :
+[[$(X_n)_{n\in\N}$ possède une unique loi stationnaire qui est $\bigl(c/(c+1-a)\ \ (1-a)/(c+1-a)\bigr)$.]]
+De plus, $a>0$ et $1-a>0$ et $c>0$ et $1-c>0$.
+Donc, tous les coefficients de $M$ sont strictement positifs.
+Donc, par théorème, [[la chaîne de Markov $(X_n)_{n\in\N}$ est convergente.]]`,
+    },
+    {
+      id: 'markov-limite-loi-stationnaire',
+      ajoute: '2026-11-29',
+      domaine: 'probabilites',
+      chapitre: 'Chaînes de Markov',
+      titre: 'Limite d\'une chaîne de Markov convergente : l\'unique loi stationnaire',
+      motsCles: ['chaîne de Markov', 'convergente', 'limite', 'loi stationnaire', 'unique', 'coefficients strictement positifs', 'suite de matrices-lignes'],
+      source: 'Cours, chapitre 6, Exemple 59',
+      corps: String.raw`!! **Exemple 59 :** On reprend l'exemple introductif.
+
+Alors, la matrice de transition associée est la matrice $M=\begin{pmatrix}1/3&2/3\\3/4&1/4\end{pmatrix}$.
+Ainsi, tous les coefficients de $M$ sont strictement positifs.
+Donc, par théorème, [[la chaîne de Markov $(X_n)_{n\in\N}$ est convergente et la limite de la suite de matrices-lignes $(V_n)_{n\in\N}$, qui est la matrice-ligne $(9/17\ \ 8/17)$, définit l'unique loi stationnaire de $(X_n)_{n\in\N}$.]]`,
+    },
+    {
+      id: 'markov-matrice-identite',
+      ajoute: '2026-11-29',
+      domaine: 'probabilites',
+      chapitre: 'Chaînes de Markov',
+      titre: 'Chaîne de Markov de matrice $I_2$ : lois stationnaires et convergence',
+      motsCles: ['chaîne de Markov', 'matrice identité', 'I_2', 'loi stationnaire', 'toute loi', 'infinité', 'convergente', 'suite constante', 'ordre 2'],
+      source: 'Cours, chapitre 6, 6.4 (2ème cas, 1er sous-cas)',
+      corps: String.raw`Soit $(X_n)_{n\in\N}$ une chaîne de Markov associée à $M$.
+Pour tout $n\in\N$, on note $V_n$ la matrice ligne de taille 2 définie par :
+$$V_n=\bigl(\P(X_n=1)\ \ \P(X_n=2)\bigr)$$
+
+!! • **2ème cas** : $a=1$ — * **1er sous-cas** : $c=0$
+
+Alors,
+$$M=\begin{pmatrix}1&0\\0&1\end{pmatrix}=I_2$$
+
+Pour tout $V\in M_{1,2}(\R)$, $V=VM$.
+Ainsi, [[toute matrice ligne de taille 2 à coefficients positifs dont la somme des coefficients vaut 1 est une loi stationnaire de $(X_n)_{n\in\N}$.]]
+Pour tout $n\in\N$, $M^n=I_2$.
+Or, pour tout $n\in\N$, $V_n=V_0M^n$.
+Donc, pour tout $n\in\N$, $V_n=V_0I_2=V_0$.
+Donc, [[la chaîne de Markov $(X_n)_{n\in\N}$ est convergente]] (la suite $(V_n)_{n\in\N}$ est même constante).`,
+    },
+    {
       id: 'python-donnees-numpy',
       ajoute: '2026-11-20',
       domaine: 'informatique',
