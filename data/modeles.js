@@ -3394,6 +3394,47 @@ $(1)$ : car $\frac{8}{17}\geqslant0$, $\frac{9}{17}\geqslant0$
 Ainsi [[$(X_n)_{n\in\N}$ possède une unique loi stationnaire ; il s'agit de $\left(\frac{9}{17},\frac{8}{17}\right)$]], et ce pour toute chaîne de Markov $(X_n)_{n\in\N}$ associée à tout graphe probabiliste dont une représentation graphique est donnée dans l'énoncé.`,
     },
     {
+      id: 'loi-stationnaire-noyau-transposee',
+      ajoute: '2026-11-29',
+      domaine: 'probabilites',
+      chapitre: 'Chaînes de Markov',
+      titre: 'Déterminer les lois stationnaires à partir de $\\ker({}^tM-I_3)$',
+      motsCles: ['loi stationnaire', 'état stable', 'état probabiliste stable', 'chaîne de Markov', 'matrice de transition', 'transposée', 'transposition', 'noyau', 'ker', 'Vect', 'V=VM'],
+      source: 'Exemple 54',
+      corps: String.raw`!! **Exemple 54 :** On suppose que la matrice de transition $M$ associée à une chaîne de Markov $(X_n)_{n\in\N}$ est une matrice carrée d'ordre 3 vérifiant :
+$$\ker\left({}^tM-I_3\right)=\Vect\left(\begin{pmatrix}1\\2\\3\end{pmatrix}\right)$$
+Déterminer une loi stationnaire (ie un état (probabiliste) stable) associée à la chaîne de Markov $(X_n)_{n\in\N}$.
+
+Déterminons toutes les lois stationnaires (état (probabiliste) stable) de la chaîne de Markov $(X_n)_{n\in\N}$
+
+On a $M\in M_3(\R)$
+$(X_n)_{n\in\N}$ est une chaîne de Markov associée à $M$
+Soit $V=(v_1\ v_2\ v_3)\in M_{1,3}(\R)$
+Alors
+$V$ est une loi stationnaire (état (probabiliste) stable) de la chaîne de Markov $(X_n)_{n\in\N}$
+$$\text{ssi}\quad\begin{cases}v_1\geqslant0\\v_2\geqslant0\\v_3\geqslant0\\v_1+v_2+v_3=1\\V=VM\end{cases}$$
+
+Or
+$$\begin{aligned}&V=VM\\\underset{(1)}{\Longleftrightarrow}\ &{}^tV={}^t(VM)\\\underset{(2)}{\Longleftrightarrow}\ &{}^tV={}^tM\,{}^tV\\\Longleftrightarrow\ &{}^tM\,{}^tV-{}^tV=0\\\underset{(3)}{\Longleftrightarrow}\ &\left({}^tM-I_N\right){}^tV=0\\\underset{(4)}{\Longleftrightarrow}\ &{}^tV\in\ker\left({}^tM-I_N\right)\\\underset{(5)}{\Longleftrightarrow}\ &{}^tV\in\Vect\left(\begin{pmatrix}1\\2\\3\end{pmatrix}\right)\\\underset{(6)}{\Longleftrightarrow}\ &\exists\lambda\in\R,\ {}^tV=\lambda\begin{pmatrix}1\\2\\3\end{pmatrix}\\\underset{(1\text{bis})}{\Longleftrightarrow}\ &\exists\lambda\in\R,\ {}^t\left({}^tV\right)={}^t\left(\lambda\begin{pmatrix}1\\2\\3\end{pmatrix}\right)\\\underset{(7)}{\Longleftrightarrow}\ &\exists\lambda\in\R,\ V=\lambda(1\ 2\ 3)\\\Longleftrightarrow\ &\exists\lambda\in\R,\ V=(\lambda\ 2\lambda\ 3\lambda)\\\Longleftrightarrow\ &\exists\lambda\in\R,\ (v_1\ v_2\ v_3)=(\lambda\ 2\lambda\ 3\lambda)\\\Longleftrightarrow\ &\exists\lambda\in\R,\ \begin{cases}v_1=\lambda\\v_2=2\lambda\\v_3=3\lambda\end{cases}\end{aligned}$$
+$(1)$ : la transposition réalise une bijection de $M_{1,N}(\R)$ sur $M_{N,1}(\R)$
+$(2)$ : propriété de la transposition.
+$(3)$ : par distributivité du produit matriciel sur l'addition matricielle, $\left({}^tV\in M_{N,1}(\R)\right)$
+$(4)$ : par déf. de $\ker\left({}^tM-I_N\right)$
+$(5)$ : d'après l'énoncé $\ker\left({}^tM-I_N\right)=\Vect\left(\begin{pmatrix}1\\2\\3\end{pmatrix}\right)$
+$(6)$ : par déf. de « $\Vect$ »
+$(1\text{bis})$ : la transposition réalise une injection de $M_{N,1}(\R)$ dans $M_{1,N}(\R)$
+$(7)$ : par propriété de la transposition (dont le caractère involutif)
+
+Donc,
+$V$ est une loi stationnaire (état (probabiliste) stable) de la chaîne de Markov $(X_n)_{n\in\N}$
+$$\begin{aligned}&\text{ssi}\quad\begin{cases}v_1\geqslant0\\v_2\geqslant0\\v_3\geqslant0\\v_1+v_2+v_3=1\\\exists\lambda\in\R,\ \begin{cases}v_1=\lambda\\v_2=2\lambda\\v_3=3\lambda\end{cases}\end{cases}\\&\text{ssi}\quad\exists\lambda\in\R,\ \begin{cases}v_1=\lambda\\v_2=2\lambda\\v_3=3\lambda\\v_1+v_2+v_3=1\\v_1\geqslant0\\v_2\geqslant0\\v_3\geqslant0\end{cases}\\&\text{ssi}\quad\exists\lambda\in\R,\ \begin{cases}v_1=\lambda\\v_2=2\lambda\\v_3=3\lambda\\\lambda+2\lambda+3\lambda=1\\v_1\geqslant0\\v_2\geqslant0\\v_3\geqslant0\end{cases}\\&\text{ssi}\quad\exists\lambda\in\R,\ \begin{cases}v_1=\lambda\\v_2=2\lambda\\v_3=3\lambda\\6\lambda=1\\v_1\geqslant0\\v_2\geqslant0\\v_3\geqslant0\end{cases}\\&\underset{(1)}{\text{ssi}}\quad\exists\lambda\in\R,\ \begin{cases}v_1=\lambda\\v_2=2\lambda\\v_3=3\lambda\\\lambda=\frac{1}{6}\\v_1\geqslant0\\v_2\geqslant0\\v_3\geqslant0\end{cases}\\&\underset{(2)}{\text{ssi}}\quad\begin{cases}v_1=\frac{1}{6}\\v_2=\frac{2}{6}\\v_3=\frac{3}{6}\\v_1\geqslant0\\v_2\geqslant0\\v_3\geqslant0\end{cases}\\&\underset{(3)}{\text{ssi}}\quad\begin{cases}v_1=\frac{1}{6}\\v_2=\frac{2}{6}\\v_3=\frac{3}{6}\end{cases}\\&\text{ssi}\quad V=\left(\frac{1}{6}\ \frac{2}{6}\ \frac{3}{6}\right)\end{aligned}$$
+$(1)$ : car $6\neq0$
+$(2)$ : se montre en toute rigueur par double implication.
+$(3)$ : $\frac{1}{6}\geqslant0$, $\frac{2}{6}\geqslant0$, $\frac{3}{6}\geqslant0$
+
+Donc [[$(X_n)_{n\in\N}$ possède une unique loi stationnaire : $\left(\frac{1}{6}\ \frac{2}{6}\ \frac{3}{6}\right)$]]`,
+    },
+    {
       id: 'python-donnees-numpy',
       ajoute: '2026-11-20',
       domaine: 'informatique',
