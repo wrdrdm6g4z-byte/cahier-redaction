@@ -3466,6 +3466,92 @@ On montre que $v_2\longmapsto(v_2\ v_2\ 1-2v_2)$ est une injection de $\left[0,\
 Comme $\left[0,\frac{1}{2}\right]$ est infini non dénombrable, l'ensemble des lois stationnaires de $(X_n)_{n\in\N}$ est infini non dénombrable.`,
     },
     {
+      id: 'chaine-markov-non-convergente',
+      ajoute: '2026-11-29',
+      domaine: 'probabilites',
+      chapitre: 'Chaînes de Markov',
+      titre: 'Montrer qu\'une chaîne de Markov n\'est pas convergente',
+      motsCles: ['chaîne de Markov', 'convergente', 'non convergente', 'convergence', 'absurde', 'suites extraites', 'X_{2n}', 'X_{2n+1}', 'V_n=V_0M^n', 'loi stationnaire', 'unicité de la limite'],
+      source: 'Exemple 60 (corrigé du professeur)',
+      corps: String.raw`!! **Exemple 60 :** Soit $(a,b)\in[0,1]^2$.
+On suppose que $a+b=1$ et $a\neq b$.
+Soit $(X_n)_{n\in\N}$ une chaîne de Markov dont la matrice de transition est la matrice :
+$$M=\begin{pmatrix}0&1\\1&0\end{pmatrix}$$
+On suppose que la loi initiale nous est donnée par : $V_0=(a\ b)$.
+1. Déterminer l'ensemble des lois stationnaires de la chaîne de Markov $(X_n)_{n\in\N}$.
+2. Montrer que la chaîne de Markov $(X_n)_{n\in\N}$ n'est pas convergente.
+
+1) Par hypothèse, $M=\begin{pmatrix}0&1\\1&0\end{pmatrix}$.
+Donc, $M\in M_2(\R)$.
+Par hypothèse, $(X_n)_{n\in\N}$ est une chaîne de Markov associée à $M$.
+Soit $V=(v_1\ v_2)\in M_{1,2}(\R)$.
+$V$ est une loi stationnaire (état (probabiliste) stable) de $(X_n)_{n\in\N}$
+$$\text{si et seulement si}\quad\begin{cases}v_1\geqslant0\\v_2\geqslant0\\v_1+v_2=1\\V=VM\end{cases}$$
+
+Or,
+$$\begin{aligned}&V=VM\\\Longleftrightarrow\ &(v_1\ v_2)=(v_1\ v_2)\begin{pmatrix}0&1\\1&0\end{pmatrix}\\\Longleftrightarrow\ &(v_1\ v_2)=(v_2\ v_1)\\\Longleftrightarrow\ &\begin{cases}v_1=v_2\\v_2=v_1\end{cases}\\\Longleftrightarrow\ &v_1=v_2\end{aligned}$$
+
+Donc, $V$ est une loi stationnaire (état (probabiliste) stable) de $(X_n)_{n\in\N}$
+$$\begin{aligned}&\text{si et seulement si}\quad\begin{cases}v_1\geqslant0\\v_2\geqslant0\\v_1+v_2=1\\v_1=v_2\end{cases}\\&\text{si et seulement si}\quad\begin{cases}v_1\geqslant0\\v_2\geqslant0\\v_2+v_2=1\\v_1=v_2\end{cases}\\&\text{si et seulement si}\quad\begin{cases}v_1\geqslant0\\v_2\geqslant0\\2v_2=1\\v_1=v_2\end{cases}\\&\underset{(1)}{\text{si et seulement si}}\quad\begin{cases}v_1\geqslant0\\v_2\geqslant0\\v_2=\frac{1}{2}\\v_1=v_2\end{cases}\\&\text{si et seulement si}\quad\begin{cases}v_1\geqslant0\\v_2\geqslant0\\v_2=\frac{1}{2}\\v_1=\frac{1}{2}\end{cases}\\&\underset{(2)}{\text{si et seulement si}}\quad\begin{cases}v_1=\frac{1}{2}\\v_2=\frac{1}{2}\end{cases}\\&\text{si et seulement si}\quad V=\left(\frac{1}{2}\ \frac{1}{2}\right)\end{aligned}$$
+$(1)$ car : $2\neq0$.
+$(2)$ : car $\frac{1}{2}\geqslant0$.
+
+Ainsi, [[$(X_n)_{n\in\N}$ possède une unique loi stationnaire (état (probabiliste) stable) : $\left(\frac{1}{2}\ \frac{1}{2}\right)$.]]
+
+2) __Raisonnons par l'absurde__ et supposons que la chaîne de Markov $(X_n)_{n\in\N}$ est convergente.
+Posons, pour tout $n\in\N$, $V_n=\bigl(\P(X_n=1)\ \ \P(X_n=2)\bigr)$
+($(X_n)_{n\in\N}$ étant une chaîne de Markov associée à une matrice (stochastique) carrée d'ordre 2, nous pouvons supposer par défaut conformément au programme officiel : $\forall n\in\N$, $X_n(\Omega)\subset\{1;2\}$)
+Par définition de la convergence de la chaîne de Markov $(X_n)_{n\in\N}$, la suite de matrices-lignes $(V_n)_{n\in\N}$ est convergente.
+Donc, par définition de la convergence d'une suite de matrices-lignes (de taille 2), on dispose de $(\ell_1,\ell_2)\in\R^2$ tel que :
+$$\begin{cases}\lim\limits_{n\to+\infty}\P(X_n=1)=\ell_1\\\lim\limits_{n\to+\infty}\P(X_n=2)=\ell_2\end{cases}$$
+Donc, en particulier, $\lim\limits_{n\to+\infty}\P(X_n=1)=\ell_1$
+Donc, par théorème,
+$$\begin{cases}\lim\limits_{n\to+\infty}\P(X_{2n}=1)=\ell_1\\\lim\limits_{n\to+\infty}\P(X_{2n+1}=1)=\ell_1\end{cases}\qquad(A)$$
+
+Or, par théorème ($M$ étant la matrice de transition associée à $(X_n)_{n\in\N}$)
+$$\forall n\in\N,\quad V_n=V_0M^n$$
+Or, $\forall n\in\N$, $(2n,2n+1)\in\N^2$
+Donc :
+$$\begin{aligned}\forall n\in\N,\quad&V_{2n}=V_0M^{2n}\\\text{et }&V_{2n+1}=V_0M^{2n+1}\qquad(*)\end{aligned}$$
+
+Or : $\forall n\in\N$,
+$$\begin{aligned}M^{2n}&=\left(M^2\right)^n\\&=\left(\begin{pmatrix}0&1\\1&0\end{pmatrix}^2\right)^n\\&=\begin{pmatrix}1&0\\0&1\end{pmatrix}^n\\&\underset{(1)}{=}\begin{pmatrix}1^n&0\\0&1^n\end{pmatrix}\\&=\begin{pmatrix}1&0\\0&1\end{pmatrix}\\&=I_2\end{aligned}$$
+$(1)$ par théorème (puissances d'une matrice diagonale)
+
+Donc, $\forall n\in\N$,
+$$\begin{aligned}M^{2n+1}&\underset{(1)}{=}M^{2n}M^1\\&=I_2M\\&\underset{(2)}{=}M\end{aligned}$$
+$(1)$ : $\forall n\in\N$, $(2n,1)\in\N^2$
+$(2)$ : par neutralité de $I_2$ pour le produit matriciel
+
+Ainsi, d'après $(*)$ : $\forall n\in\N$,
+$$\begin{aligned}V_{2n}&=V_0I_2\\&=V_0\\&=(a\ b)\end{aligned}$$
+et
+$$\begin{aligned}V_{2n+1}&=V_0M\\&=(a\ b)\begin{pmatrix}0&1\\1&0\end{pmatrix}\\&=(b\ a)\end{aligned}$$
+Donc, $\forall n\in\N$,
+$$\begin{cases}\bigl(\P(X_{2n}=1)\ \P(X_{2n}=2)\bigr)=(a\ b)\\\bigl(\P(X_{2n+1}=1)\ \P(X_{2n+1}=2)\bigr)=(b\ a)\end{cases}$$
+Donc, $\forall n\in\N$, $\begin{cases}\P(X_{2n}=1)=a\\\P(X_{2n+1}=1)=b\end{cases}$
+
+Or, $\begin{cases}\lim\limits_{n\to+\infty}a=a\\\lim\limits_{n\to+\infty}b=b\end{cases}$
+Donc,
+$$\begin{cases}\lim\limits_{n\to+\infty}\P(X_{2n}=1)=a\\\lim\limits_{n\to+\infty}\P(X_{2n+1}=1)=b\end{cases}\qquad(B)$$
+Donc, d'après $(A)$ et $(B)$ (par unicité de la limite d'une suite réelle convergente) $\begin{cases}\ell_1=a\\\ell_1=b\end{cases}$
+Donc, $a=b$
+Or, par hypothèse, $a\neq b$.
+Nous avons donc obtenu une contradiction.
+Donc, [[la chaîne de Markov $(X_n)_{n\in\N}$ n'est pas convergente.]]
+
+__Remarque__ : une démarche était envisageable ici !!
+(je reprends les notations)
+On a : $\forall n\in\N$, $V_n=V_0M^n$ par théorème.
+On montre que $M$ est diagonalisable et on diagonalise $M$.
+On en déduit, pour tout $n\in\N$, une expression explicite de $V_n$.
+On en déduit, pour tout $n\in\N$, une expression explicite de $\P(X_n=1)$.
+(on montre que l'on dispose de $(\alpha,\beta)\in(\R^*)^2$ tel que : $\forall n\in\N$, $\P(X_n=1)=\alpha(-1)^n+\beta$)
+On en déduit que la suite réelle $\bigl(\P(X_n=1)\bigr)_{n\in\N}$ ne converge pas.
+On en déduit que la suite de matrices-lignes $(V_n)_{n\in\N}$ ne converge pas.
+On en déduit que la chaîne de Markov $(X_n)_{n\in\N}$ ne converge pas`,
+    },
+    {
       id: 'python-donnees-numpy',
       ajoute: '2026-11-20',
       domaine: 'informatique',
