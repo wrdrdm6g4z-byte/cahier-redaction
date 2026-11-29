@@ -3,7 +3,7 @@ window.CAHIER = {
   chapitres: {
     algebre: ['Espaces vectoriels', 'Matrices', 'Applications linéaires', 'Réduction'],
     analyse: ['Fonctions', 'Intégration', 'Équations différentielles', 'Suites', 'Séries'],
-    probabilites: ['Espaces probabilisés', 'Dénombrement', 'Variables aléatoires'],
+    probabilites: ['Espaces probabilisés', 'Dénombrement', 'Variables aléatoires', 'Chaînes de Markov'],
     informatique: ['Simulation d’expériences aléatoires : le cas discret'],
   },
 
@@ -3363,6 +3363,35 @@ Or, $X(\Omega)=\{0,1\}$
 Donc, $X\hookrightarrow\mathcal{B}(\P(A))$
 
 Donc, [[$\begin{cases}X\text{ est certaine égale à 0 si }A\text{ est impossible}\\X\text{ est certaine égale à 1 si }A\text{ est certain}\\X\hookrightarrow\mathcal{B}(\P(A))\text{ sinon}\end{cases}$]]`,
+    },
+    {
+      id: 'loi-stationnaire-chaine-markov',
+      ajoute: '2026-11-29',
+      domaine: 'probabilites',
+      chapitre: 'Chaînes de Markov',
+      titre: 'Déterminer les lois stationnaires d\'une chaîne de Markov',
+      motsCles: ['loi stationnaire', 'état stable', 'état probabiliste stable', 'chaîne de Markov', 'graphe probabiliste', 'matrice de transition', 'V=VM'],
+      source: 'Exemple 53',
+      corps: String.raw`!! **Exemple 53 :** 1) Déterminer les lois stationnaires (ou états (probabilistes) stables) de toute chaîne de Markov associée au graphe probabiliste dont une représentation graphique planaire est :
+@@img/graphe-markov-exemple-53.png|Graphe probabiliste à deux sommets 1 et 2 : boucle 1/3 sur 1, de 1 vers 2 : 2/3, de 2 vers 1 : 3/4, boucle 1/4 sur 2.@@
+
+Soit $(X_n)_{n\in\N}$ une chaîne de Markov associée à tout graphe probabiliste dont une représentation est proposée dans l'énoncé.
+Alors $(X_n)_{n\in\N}$ est une chaîne de Markov associée à la matrice de transition $M$ définie par $M=\begin{pmatrix}1/3&2/3\\3/4&1/4\end{pmatrix}$
+
+On a : $M\in M_2(\R)$
+Soit $V=(v_1\ v_2)\in M_{1,2}(\R)$
+Alors $V$ est une loi stationnaire (état probabiliste stable) de $(X_n)_{n\in\N}$
+$$\text{ssi}\quad\begin{cases}v_1\geqslant0\\v_2\geqslant0\\v_1+v_2=1\\V=VM\end{cases}\qquad(\Delta)$$
+
+Or :
+$$\begin{aligned}&V=VM\\\Longleftrightarrow\ &(v_1\ v_2)=(v_1\ v_2)\begin{pmatrix}1/3&2/3\\3/4&1/4\end{pmatrix}\\\Longleftrightarrow\ &(v_1\ v_2)\\&=\bigl(v_1(1/3)+v_2(3/4)\\&\qquad v_1(2/3)+v_2(1/4)\bigr)\\\Longleftrightarrow\ &(v_1\ v_2)\\&=\left(\frac{1}{3}v_1+\frac{3}{4}v_2\ \ \frac{2}{3}v_1+\frac{1}{4}v_2\right)\\\Longleftrightarrow\ &\begin{cases}v_1=\frac{1}{3}v_1+\frac{3}{4}v_2\\v_2=\frac{2}{3}v_1+\frac{1}{4}v_2\end{cases}\\\Longleftrightarrow\ &\begin{cases}-\frac{2}{3}v_1+\frac{3}{4}v_2=0\\\frac{2}{3}v_1-\frac{3}{4}v_2=0\end{cases}\\\Longleftrightarrow\ &\begin{cases}-\frac{2}{3}v_1+\frac{3}{4}v_2=0\\0=0\end{cases}\\&\qquad L_2\leftarrow L_2+L_1\\\Longleftrightarrow\ &\frac{2}{3}v_1=\frac{3}{4}v_2\\\Longleftrightarrow\ & v_1=\frac{9}{8}v_2\end{aligned}$$
+
+Ainsi d'après $(\Delta)$,
+$V$ est une loi stationnaire (état probabiliste stable) de $(X_n)_{n\in\N}$
+$$\begin{aligned}&\text{ssi}\quad\begin{cases}v_1\geqslant0\\v_2\geqslant0\\v_1+v_2=1\\v_1=\frac{9}{8}v_2\end{cases}\\&\text{ssi}\quad\begin{cases}v_1\geqslant0\\v_2\geqslant0\\\frac{9}{8}v_2+v_2=1\\v_1=\frac{9}{8}v_2\end{cases}\\&\text{ssi}\quad\begin{cases}v_1\geqslant0\\v_2\geqslant0\\\frac{17}{8}v_2=1\\v_1=\frac{9}{8}v_2\end{cases}\\&\text{ssi}\quad\begin{cases}v_1\geqslant0\\v_2\geqslant0\\v_2=\frac{8}{17}\\v_1=\frac{9}{8}v_2\end{cases}\\&\text{ssi}\quad\begin{cases}v_1\geqslant0\\v_2\geqslant0\\v_2=\frac{8}{17}\\v_1=\frac{9}{17}\end{cases}\\&\underset{(1)}{\text{ssi}}\quad\begin{cases}v_1=\frac{9}{17}\\v_2=\frac{8}{17}\end{cases}\\&\text{ssi}\quad V=\left(\frac{9}{17}\ \frac{8}{17}\right)\end{aligned}$$
+$(1)$ : car $\frac{8}{17}\geqslant0$, $\frac{9}{17}\geqslant0$
+
+Ainsi [[$(X_n)_{n\in\N}$ possède une unique loi stationnaire ; il s'agit de $\left(\frac{9}{17},\frac{8}{17}\right)$]], et ce pour toute chaîne de Markov $(X_n)_{n\in\N}$ associée à tout graphe probabiliste dont une représentation graphique est donnée dans l'énoncé.`,
     },
     {
       id: 'python-donnees-numpy',

@@ -61,7 +61,11 @@
 
   function enLigne(src, termes) {
     const formules = [];
-    const sansCode = src.replace(/%%([^\n]+?)%%/g, (m, c) => {
+    const sansImage = src.replace(/@@([^|\n]+)\|([^\n]*?)@@/g, (m, chemin, alt) => {
+      formules.push(`<img class="figure" src="${echappe(chemin)}" alt="${echappe(alt)}" loading="lazy">`);
+      return String.fromCharCode(PUA + formules.length - 1);
+    });
+    const sansCode = sansImage.replace(/%%([^\n]+?)%%/g, (m, c) => {
       formules.push(`<code>${echappe(c)}</code>`);
       return String.fromCharCode(PUA + formules.length - 1);
     });

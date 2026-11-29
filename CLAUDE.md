@@ -49,6 +49,7 @@ Reproduire aussi la mise en forme du cahier :
 - `||x||` en tête de bloc : annotation écrite dans la marge.
 - `{{texte}}` : texte écrit en rouge. `{{?}}` signale un mot à lever avec l'élève.
 - `\rouge{...}` : écrit en rouge dans le formule. Un `\rouge{?}` signale un doute à lever avant publication.
+- `@@img/fichier.png|texte alternatif@@` : figure de l'énoncé (graphe, schéma), image recadrée depuis la photo et placée dans `img/`.
 - `%%code%%` : code Python en ligne. Bloc de code : entre deux lignes `%%%` (les accents graves sont impossibles dans `String.raw`).
 
 Macros LaTeX : `\R \N \Z \Q \C \K \E \V \P`, `\Vect \rg \Sp`, `\ent{a}{b}`.

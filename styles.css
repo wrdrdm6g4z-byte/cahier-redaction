@@ -940,3 +940,13 @@ u { text-decoration-color: var(--marge-rouge); text-decoration-thickness: 1px; t
   .bloc-redaction { box-shadow: none; }
   .page-modele { max-width: none; }
 }
+
+/* Figure d'énoncé (graphe, schéma) */
+.texte img.figure {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: .6em auto;
+  background: #fff;
+  border-radius: 6px;
+}
