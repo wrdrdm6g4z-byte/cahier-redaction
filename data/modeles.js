@@ -3435,6 +3435,37 @@ $(3)$ : $\frac{1}{6}\geqslant0$, $\frac{2}{6}\geqslant0$, $\frac{3}{6}\geqslant0
 Donc [[$(X_n)_{n\in\N}$ possède une unique loi stationnaire : $\left(\frac{1}{6}\ \frac{2}{6}\ \frac{3}{6}\right)$]]`,
     },
     {
+      id: 'infinite-lois-stationnaires-markov',
+      ajoute: '2026-11-29',
+      domaine: 'probabilites',
+      chapitre: 'Chaînes de Markov',
+      titre: 'Déterminer les lois stationnaires quand il y en a une infinité',
+      motsCles: ['loi stationnaire', 'état stable', 'état probabiliste stable', 'chaîne de Markov', 'matrice de transition', 'infinité', 'infini non dénombrable', 'injection', 'V=VM'],
+      source: 'Exemple 55',
+      corps: String.raw`!! **Exemple 55 :** Considérons une chaîne de Markov $(X_n)_{n\in\N}$ dont la matrice de transition est la matrice $M$ définie par :
+$$M=\begin{pmatrix}1/2&1/2&0\\1/2&1/2&0\\0&0&1\end{pmatrix}$$
+Déterminer les lois stationnaires de $(X_n)_{n\in\N}$.
+
+On a $M\in M_3(\R)$
+Soit $V=(v_1\ v_2\ v_3)\in M_{1,3}(\R)$
+Alors
+$V$ est une loi stationnaire (état (probabiliste) stable) de la chaîne de Markov $(X_n)_{n\in\N}$
+$$\underset{(1)}{\text{ssi}}\quad\begin{cases}v_1\geqslant0\\v_2\geqslant0\\v_3\geqslant0\\v_1+v_2+v_3=1\\V=VM\end{cases}$$
+$(1)$ : $(X_n)_{n\in\N}$ est une chaîne de Markov associée à $M$
+
+Or
+$$\begin{aligned}&V=VM\\\Longleftrightarrow\ &(v_1\ v_2\ v_3)\\&=(v_1\ v_2\ v_3)\begin{pmatrix}1/2&1/2&0\\1/2&1/2&0\\0&0&1\end{pmatrix}\\\Longleftrightarrow\ &(v_1\ v_2\ v_3)\\&=\left(\frac{v_1}{2}+\frac{v_2}{2}\ \ \frac{v_1}{2}+\frac{v_2}{2}\ \ v_3\right)\\\Longleftrightarrow\ &\begin{cases}v_1=\frac{v_1}{2}+\frac{v_2}{2}\\v_2=\frac{v_1}{2}+\frac{v_2}{2}\\v_3=v_3\end{cases}\\\Longleftrightarrow\ &\begin{cases}v_1=\frac{1}{2}v_1+\frac{1}{2}v_2\\v_2=\frac{1}{2}v_1+\frac{1}{2}v_2\end{cases}\\\Longleftrightarrow\ &\begin{cases}-\frac{1}{2}v_1+\frac{1}{2}v_2=0\\\frac{1}{2}v_1-\frac{1}{2}v_2=0\end{cases}\\\Longleftrightarrow\ &\begin{cases}-\frac{1}{2}v_1+\frac{1}{2}v_2=0\\0=0\end{cases}\\&\qquad L_2\leftarrow L_2+L_1\\\Longleftrightarrow\ &-\frac{1}{2}v_1+\frac{1}{2}v_2=0\\\Longleftrightarrow\ &-v_1+v_2=0\\&\qquad L_2\leftarrow2L_2\ \left(\frac{1}{2}\in\R^*\right)\\\Longleftrightarrow\ &v_1=v_2\end{aligned}$$
+
+Alors, d'après les équivalences précédentes,
+$V$ est une loi stationnaire (état (probabiliste) stable) de $(X_n)_{n\in\N}$
+$$\begin{aligned}&\text{ssi}\quad\begin{cases}v_1\geqslant0\\v_2\geqslant0\\v_3\geqslant0\\v_1+v_2+v_3=1\\v_1=v_2\end{cases}\\&\text{ssi}\quad\begin{cases}v_1\geqslant0\\v_2\geqslant0\\v_3\geqslant0\\v_2+v_2+v_3=1\\v_1=v_2\end{cases}\\&\text{ssi}\quad\begin{cases}v_1\geqslant0\\v_2\geqslant0\\v_3\geqslant0\\v_3=1-2v_2\\v_1=v_2\end{cases}\\&\text{ssi}\quad\begin{cases}v_2\geqslant0\\1-2v_2\geqslant0\\v_3=1-2v_2\\v_1=v_2\end{cases}\\&\text{ssi}\quad\begin{cases}0\leqslant v_2\leqslant\frac{1}{2}\\v_3=1-2v_2\\v_1=v_2\end{cases}\end{aligned}$$
+
+Ainsi [[l'ensemble des lois stationnaires de la chaîne de Markov $(X_n)_{n\in\N}$ est $\left\{(v_2\ v_2\ 1-2v_2),\ v_2\in\left[0,\frac{1}{2}\right]\right\}$]]
+
+On montre que $v_2\longmapsto(v_2\ v_2\ 1-2v_2)$ est une injection de $\left[0,\frac{1}{2}\right]$ dans l'ensemble des lois stationnaires de $(X_n)_{n\in\N}$.
+Comme $\left[0,\frac{1}{2}\right]$ est infini non dénombrable, l'ensemble des lois stationnaires de $(X_n)_{n\in\N}$ est infini non dénombrable.`,
+    },
+    {
       id: 'python-donnees-numpy',
       ajoute: '2026-11-20',
       domaine: 'informatique',
