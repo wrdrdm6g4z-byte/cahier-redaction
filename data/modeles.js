@@ -2642,6 +2642,41 @@ Donc, $F$ est dérivable sur $\R$ et $F'$ est continue sur $\R$
 Donc, [[$F$ est $C^1$ sur $\R$]] et [[$\forall x\in\R$, $F'(x)=\dfrac1{1+x^2}$]]`,
     },
     {
+      id: 'fonction-integrale-deux-bornes-variables',
+      ajoute: '2026-12-04',
+      domaine: 'analyse',
+      chapitre: 'Intégration',
+      titre: 'Dériver une fonction définie par une intégrale à deux bornes variables',
+      motsCles: ['théorème fondamental', 'primitive', 'bornes variables', 'G(x)=F(v(x))-F(u(x))', 'classe C1', 'composition', 'dérivée', 'fonction définie par une intégrale'],
+      source: 'Cours, exercice 3',
+      corps: String.raw`!! **Exercice 3 :** On considère $G:x\mapsto\displaystyle\int_x^{x^2}f(t)\,dt$ où $f:t\mapsto\dfrac{2\sqrt t}{\sqrt{9-t}}$
+1) Déterminer $\mathcal D_f$, le domaine de définition de $f$.
+2) Déterminer $\mathcal D_G$, le domaine de définition de $G$.
+3) Montrer que $G$ est de classe $C^1$ sur $\mathcal D_G$ et expliciter $G'$.
+
+3) D'après 2), $\mathcal D_G=[0,3[$ et, $\forall x\in[0,3[$, $G(x)=\displaystyle\int_x^{x^2}f(t)\,dt$
+D'après 1), $f$ est continue sur $[0,9[$.
+Donc, par théorème, on dispose d'une fonction $F$ telle que $F$ est une primitive de $f$ sur $[0,9[$.
+
+Soit $x\in[0,3[$
+Alors :
+$$\begin{aligned}G(x)&=\int_x^{x^2}f(t)\,dt\\&\underset{(1)}{=}\Big[F(t)\Big]_{t=x}^{t=x^2}\\&=F(x^2)-F(x)\end{aligned}$$
+$(1)$ : Par définition de l'intégrale d'une fonction continue sur un segment et comme $x\in[0,3[$, $(x,x^2)\in[0,9[^2$.
+Donc : $\forall x\in[0,3[$, $G(x)=F(x^2)-F(x)$ $(*)$
+De plus, $x\mapsto x^2$ est $C^1$ sur $\R$ car polynomiale a fortiori sur $[0,3[$ et $\forall x\in[0,3[$, $x^2\in[0,9[$.
+Par ailleurs, $F$ est de classe $C^1$ sur $[0,9[$ en tant que primitive de $f$ continue sur $[0,9[$.
+Donc, par composition, $x\mapsto F(x^2)$ est $C^1$ sur $[0,3[$
+De plus, $F$ étant $C^1$ sur $[0,9[$, $F$ est $C^1$ sur $[0,3[$
+Donc, d'après $(*)$, $G$ est de classe $C^1$ sur $[0,3[$ en tant que combinaison linéaire de deux telles fonctions.
+Donc, $G$ est dérivable sur $[0,3[$ et :
+$$\begin{aligned}&\forall x\in[0,3[,\\G'(x)&=2xF'(x^2)-F'(x)\\&=2xf(x^2)-f(x)\\&=2x\times\frac{2\sqrt{x^2}}{\sqrt{9-x^2}}-\frac{2\sqrt x}{\sqrt{9-x}}\\&\underset{(1)}{=}2x\frac{2x}{\sqrt{9-x^2}}-\frac{2\sqrt x}{\sqrt{9-x}}\\&=\frac{4x^2}{\sqrt{9-x^2}}-\frac{2\sqrt x}{\sqrt{9-x}}\end{aligned}$$
+$(1)$ : $\forall x\in[0,3[$, $\sqrt{x^2}\underset{(1)}{=}|x|\underset{(2)}{=}x$
+> $(1)$ : Par théorème
+> $(2)$ : Car $[0,3[\,\subset\R_+$
+
+Donc, [[$G$ est de classe $C^1$ sur $[0,3[$ et, $\forall x\in[0,3[$, $G'(x)=\dfrac{4x^2}{\sqrt{9-x^2}}-\dfrac{2\sqrt x}{\sqrt{9-x}}$]]`,
+    },
+    {
       id: 'equation-differentielle-ordre-2',
       ajoute: '2026-11-09',
       domaine: 'analyse',
