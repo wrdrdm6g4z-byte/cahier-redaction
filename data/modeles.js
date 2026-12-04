@@ -2320,6 +2320,30 @@ $$\begin{aligned}\forall x\in\,]-\infty,0[\,\cup\,]0,1[,\ f'(x)&=\frac{(-1)\time
 Ainsi, [[$\forall x\in\,]-\infty,0[\,\cup\,]0,1[$, $f'(x)=-\dfrac{\ln(1-x)+x}{((1-x)\ln(1-x))^2}$]]`,
     },
     {
+      id: 'derivabilite-sens-variations',
+      ajoute: '2026-12-04',
+      domaine: 'analyse',
+      chapitre: 'Fonctions',
+      titre: 'Étudier la dérivabilité d\'une fonction et en déduire son sens de variations',
+      motsCles: ['dérivabilité', 'dérivée', 'sens de variation', 'variations', 'signe de la dérivée', 'strictement croissante', 'strictement décroissante', 'fonctions de référence'],
+      corps: String.raw`Soit $f$ la fonction définie sur $\R_+^*$ par :
+$$\forall t\in\R_+^*,\ f(t)=t+\frac1t$$
+
+**1)** $t\mapsto t$ et $t\mapsto\dfrac1t$ sont dérivables sur $\R_+^*$ (fonctions de référence)
+Ainsi, $f$ est dérivable sur $\R_+^*$ en tant que somme de deux telles fonctions, et les formules de dérivation usuelles donnent :
+$$\begin{aligned}\forall t\in\R_+^*,\ f'(t)&=1-\frac1{t^2}\\&=\frac{t^2-1}{t^2}\\&=\frac{(t+1)(t-1)}{t^2}\end{aligned}$$
+Ainsi, [[$f$ est dérivable sur $\R_+^*$ et $\forall t\in\R_+^*$, $f'(t)=\dfrac{(t+1)(t-1)}{t^2}$.]]
+
+**2)** D'après **1)**, $f$ est dérivable sur $\R_+^*$ et
+$$\forall t\in\R_+^*,\ f'(t)=\frac{(t+1)(t-1)}{t^2}$$
+Or, $\forall t\in\R_+^*$, $t^2>0$ et $t+1>0$
+Ainsi :
+$$\begin{aligned}\forall t\in\R_+^*,\ f'(t)>0\ &\Leftrightarrow\ t-1>0\\&\Leftrightarrow\ t>1\end{aligned}$$
+De même :
+$$\forall t\in\R_+^*,\ f'(t)=0\ \Leftrightarrow\ t=1$$
+Ainsi, par théorème, [[$f$ est strictement décroissante sur $]0,1]$ et strictement croissante sur $[1,+\infty[$.]]`,
+    },
+    {
       id: 'integrale-bien-definie',
       ajoute: '2026-11-09',
       domaine: 'analyse',
