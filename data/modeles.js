@@ -2479,6 +2479,71 @@ $(1)$ : D'après la définition de l'intégrale d'une fonction continue par morc
 Donc, [[$\displaystyle\int_0^2\lfloor x\rfloor\,dx=1$]]`,
     },
     {
+      id: 'suite-integrales-bien-definie',
+      ajoute: '2026-12-04',
+      domaine: 'analyse',
+      chapitre: 'Intégration',
+      titre: 'Montrer qu\'une suite définie par une intégrale est bien définie',
+      motsCles: ['suite d\'intégrales', 'bien définie', 'correctement définie', 'continue', 'produit', 'I_n'],
+      source: 'Cours, exercice 1',
+      corps: String.raw`!! **Exercice 1 :** On considère la suite $(I_n)_{n\in\N}$ définie par :
+$$\forall n\in\N,\ I_n=\int_0^1t^ne^t\,dt$$
+1) Montrer que la suite $(I_n)_{n\in\N}$ est correctement définie.
+
+1) Soit $n\in\N$.
+$\left\{\begin{array}{l}t\mapsto t^n\text{ est continue sur }\R\text{ car polynomiale}\\t\mapsto e^t\text{ est continue sur }\R\end{array}\right.$
+Donc, par produit, $t\mapsto t^ne^t$ est __continue__ sur $\R$.
+Or, $\R$ est un intervalle contenant $0$ et $1$
+Donc, $\displaystyle\int_0^1t^ne^t\,dt$ est un réel bien défini.
+Donc, $I_n$ est un réel bien défini, et ce pour tout $n\in\N$.
+Donc, [[$(I_n)_{n\in\N}$ est une suite de nombres réels bien définie]]`,
+    },
+    {
+      id: 'suite-integrales-monotonie',
+      ajoute: '2026-12-04',
+      domaine: 'analyse',
+      chapitre: 'Intégration',
+      titre: 'Montrer qu\'une suite définie par une intégrale est décroissante (ou croissante)',
+      motsCles: ['suite d\'intégrales', 'décroissante', 'croissante', 'monotonie', 'I_{n+1}-I_n', 'croissance de l\'intégration', 'linéarité'],
+      source: 'Cours, exercice 1',
+      corps: String.raw`!! **Exercice 1 :** On considère la suite $(I_n)_{n\in\N}$ définie par :
+$$\forall n\in\N,\ I_n=\int_0^1t^ne^t\,dt$$
+3) (a) Montrer que $(I_n)_{n\in\N}$ est décroissante.
+
+3) a) Montrons que $(I_n)_{n\in\N}$ est décroissante.
+Soit $n\in\N$.
+Alors :
+$$\begin{aligned}&I_{n+1}-I_n\\&=\int_0^1t^{n+1}e^t\,dt-\int_0^1t^ne^t\,dt\\&\underset{(1)}{=}\int_0^1e^t(t^{n+1}-t^n)\,dt\\&=\int_0^1t^ne^t(t-1)\,dt\end{aligned}$$
+$(1)$ : Par linéarité de l'intégration
+Or :
+$$\forall t\in[0,1],\ \left\{\begin{array}{l}t^n\geqslant0\\e^t\geqslant0\\t\leqslant1\end{array}\right.$$
+Donc :
+$$\forall t\in[0,1],\ \left\{\begin{array}{l}t^n\geqslant0\\e^t\geqslant0\\t-1\leqslant0\end{array}\right.$$
+Donc, $\forall t\in[0,1]$, $t^ne^t(t-1)\leqslant0$
+
+Donc, __par propriété de croissance de l'intégration__ (les intégrales mises en jeu sont continues sur $[0,1]$ et les bornes sont rangées dans l'ordre croissant $(0\leqslant1)$)
+$$\int_0^1t^ne^t(t-1)\,dt\leqslant\int_0^10\,dt$$
+Or :
+$$\begin{aligned}&\bullet\ \int_0^1t^ne^t(t-1)\,dt=I_{n+1}-I_n\\&\bullet\ \int_0^10\,dt=0\end{aligned}$$
+Donc, $I_{n+1}-I_n\leqslant0$, et ce pour tout $n\in\N$.
+Donc, [[$(I_n)_{n\in\N}$ est décroissante]]`,
+    },
+    {
+      id: 'suite-integrales-recurrence-ipp',
+      ajoute: '2026-12-04',
+      domaine: 'analyse',
+      chapitre: 'Intégration',
+      titre: 'Exprimer $I_{n+1}$ en fonction de $I_n$',
+      motsCles: ['suite d\'intégrales', 'relation de récurrence', 'intégration par parties', 'IPP', 'I_{n+1}'],
+      source: 'Cours, exercice 1',
+      corps: String.raw`!! **Exercice 1 :** On considère la suite $(I_n)_{n\in\N}$ définie par :
+$$\forall n\in\N,\ I_n=\int_0^1t^ne^t\,dt$$
+5) (a) Montrer que :
+$$\forall n\in\N,\ I_{n+1}=e-(n+1)I_n$$
+
+Penser nécessairement à une intégration par parties.`,
+    },
+    {
       id: 'equation-differentielle-ordre-2',
       ajoute: '2026-11-09',
       domaine: 'analyse',
