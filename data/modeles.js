@@ -2521,7 +2521,7 @@ Donc :
 $$\forall t\in[0,1],\ \left\{\begin{array}{l}t^n\geqslant0\\e^t\geqslant0\\t-1\leqslant0\end{array}\right.$$
 Donc, $\forall t\in[0,1]$, $t^ne^t(t-1)\leqslant0$
 
-Donc, __par propriété de croissance de l'intégration__ (les intégrales mises en jeu sont continues sur $[0,1]$ et les bornes sont rangées dans l'ordre croissant $(0\leqslant1)$)
+Donc, __par propriété de croissance de l'intégration__ (les intégrandes mises en jeu sont continues sur $[0,1]$ et les bornes sont rangées dans l'ordre croissant $(0\leqslant1)$)
 $$\int_0^1t^ne^t(t-1)\,dt\leqslant\int_0^10\,dt$$
 Or :
 $$\begin{aligned}&\bullet\ \int_0^1t^ne^t(t-1)\,dt=I_{n+1}-I_n\\&\bullet\ \int_0^10\,dt=0\end{aligned}$$
