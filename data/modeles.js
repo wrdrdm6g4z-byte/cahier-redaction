@@ -2340,6 +2340,145 @@ Donc, en particulier, $\displaystyle\int_0^{t_y}(g(u))^n\,du$ est un réel corre
 Donc, [[$I_n(y)$ est un réel correctement défini, et ce pour tout $n\in\N$, pour tout $y\in\,]-1,1[$.]]`,
     },
     {
+      id: 'positivite-integration',
+      ajoute: '2026-12-04',
+      domaine: 'analyse',
+      chapitre: 'Intégration',
+      titre: 'Utiliser la positivité de l\'intégration',
+      motsCles: ['positivité', 'intégrale positive', 'sans calcul', 'bornes dans l\'ordre croissant', 'composition'],
+      source: 'Exemple 4',
+      corps: String.raw`!! **Exemple 4 :** Montrer, sans calcul, que $\displaystyle\int_1^2\ln(1+t)\,dt$ est un réel positif correctement défini.
+
+$t\mapsto1+t$ est continue sur $\R$ a fortiori sur $[1,2]$ car affine.
+De plus : $\forall t\in[1,2]$, $t+1\geqslant1+1\ \underline{>0}$ $(A)$
+Par ailleurs, $t\mapsto\ln(t)$ est continue sur $\underline{\R_+^*}$
+Donc, par composition, $t\mapsto\ln(1+t)$ est continue sur $[1,2]$.
+
+D'après $(A)$,
+$$\forall t\in[1,2],\ t+1\geqslant2\geqslant1>0$$
+Donc, par croissance de $\ln$ sur $\R_+^*$, $\forall t\in[1,2]$, $\ln(t+1)\geqslant\ln(1)$
+Or, $\ln(1)=0$
+Donc :
+$$\forall t\in[1,2],\ \ln(t+1)\geqslant0$$
+
+Donc, par __propriété de positivité de l'intégration__ (l'intégrande étant continue sur $[1,2]$ et les bornes étant rangées dans l'ordre croissant $(1\leqslant2)$) :
+$$\int_1^2\ln(1+t)\,dt\geqslant0$$
+Donc, [[$\displaystyle\int_1^2\ln(1+t)\,dt$ est un réel positif bien défini.]]`,
+    },
+    {
+      id: 'croissance-integration',
+      ajoute: '2026-12-04',
+      domaine: 'analyse',
+      chapitre: 'Intégration',
+      titre: 'Utiliser la croissance de l\'intégration',
+      motsCles: ['croissance', 'encadrement', 'inégalité', 'ln(n+1)-ln(n)', 'classique', 'bornes dans l\'ordre croissant'],
+      source: 'Exemple 5',
+      corps: String.raw`!! **Exemple 5 :** (Classique) Montrer que :
+$$\forall n\in\N^*,\ \frac1{n+1}\leqslant\ln(n+1)-\ln(n)\leqslant\frac1n$$
+
+Soit $n\in\N^*$
+On a : $\forall t\in[n,n+1]$, $0<n\leqslant t\leqslant n+1$
+Par décroissance de $t\mapsto\dfrac1t$ sur $\R_+^*$,
+$$\forall t\in[n,n+1],\ \frac1{n+1}\leqslant\frac1t\leqslant\frac1n$$
+Donc, par __propriété de croissance de l'intégration__ (les intégrandes mises en jeu étant continues sur $[n,n+1]$ et les bornes étant rangées dans l'ordre croissant $(n\leqslant n+1)$) :
+$$\begin{aligned}&\int_n^{n+1}\frac1{n+1}\,dt\leqslant\int_n^{n+1}\frac1t\,dt\\&\leqslant\int_n^{n+1}\frac1n\,dt\quad(*)\end{aligned}$$
+
+Or,
+$$\begin{aligned}\bullet\ \int_n^{n+1}\frac1t\,dt&\underset{(1)}{=}\Big[\ln(t)\Big]_{t=n}^{t=n+1}\\&=\ln(n+1)-\ln(n)\end{aligned}$$
+$(1)$ : car $[n,n+1]\subset\R_+^*$
+$$\begin{aligned}\bullet\ &\int_n^{n+1}\frac1{n+1}\,dt\\&=\left[\frac1{n+1}t\right]_{t=n}^{t=n+1}\\&=\frac1{n+1}(n+1)-\frac1{n+1}(n)\\&=\frac1{n+1}(n+1-n)\\&=\frac1{n+1}\end{aligned}$$
+$\bullet$ De même qu'au niveau du point $\bullet$ précédent, $\displaystyle\int_n^{n+1}\frac1n\,dt=\frac1n$
+
+Donc, d'après $(*)$ et les 3 points $\bullet$ précédents,
+[[$\dfrac1{n+1}\leqslant\ln(n+1)-\ln(n)\leqslant\dfrac1n$, et ce pour tout $n\in\N^*$]]`,
+    },
+    {
+      id: 'integration-par-parties',
+      ajoute: '2026-12-04',
+      domaine: 'analyse',
+      chapitre: 'Intégration',
+      titre: 'Utiliser la formule d\'intégration par parties',
+      motsCles: ['intégration par parties', 'IPP', 'classe C1', 'ln(t)/t²', 'calculer une intégrale'],
+      source: 'Exemples 7',
+      corps: String.raw`!! **Exemples 7 :** 2) Calculer, sous réserve d'existence, $\displaystyle\int_1^e\frac{\ln(t)}{t^2}\,dt$.
+
+2) Posons : $\forall t\in[1,e]$, $\left\{\begin{array}{l}u(t)=-\dfrac1t\\[1ex]v(t)=\ln(t)\end{array}\right.$
+
+Alors, $u$ et $v$ sont de classe $C^1$ sur $[1,e]$ a fortiori dérivables sur $[1,e]$
+$$\forall t\in[1,e],\ \left\{\begin{array}{l}u'(t)=\dfrac1{t^2}\\[1ex]v'(t)=\dfrac1t\end{array}\right.$$
+
+Donc, __d'après la formule d'intégration par parties__ $(*)$ :
+$$\begin{aligned}&\int_1^e\frac{\ln(t)}{t^2}\,dt\\&=\int_1^e\frac1{t^2}\ln(t)\,dt\\&=\int_1^eu'(t)v(t)\,dt\\&\underset{(*)}{=}\Big[u(t)v(t)\Big]_{t=1}^{t=e}-\int_1^eu(t)v'(t)\,dt\\&=\left[-\frac1t\ln(t)\right]_{t=1}^{t=e}-\int_1^e-\frac1t\times\frac1t\,dt\\&=-\frac1e\ln(e)+\frac11\ln(1)-\int_1^e-\frac1{t^2}\,dt\\&=-\frac1e-\left[\frac1t\right]_{t=1}^{t=e}\\&=-\frac1e-\left(\frac1e-\frac11\right)\\&=1-\frac2e\end{aligned}$$
+
+Donc, [[$\displaystyle\int_1^e\frac{\ln(t)}{t^2}\,dt=1-\frac2e$]]`,
+    },
+    {
+      id: 'changement-variable-affine',
+      ajoute: '2026-12-04',
+      domaine: 'analyse',
+      chapitre: 'Intégration',
+      titre: 'Changement de variable affine',
+      motsCles: ['changement de variable', 'affine', 'u=5t+2', 'bornes', 'linéarité'],
+      source: 'Exemples 8',
+      corps: String.raw`!! **Exemples 8 :** 1) Soit $h$ une fonction continue sur $\R$.
+Exprimer $\displaystyle\int_0^1h(5t+2)\,dt$ en fonction de $\displaystyle\int_2^7h(u)\,du$.
+
+1) Considérons le changement de variable __affine__ « $u=5t+2$ ».
+Donc, « $t=\dfrac15(u-2)$ »
+Donc, « $dt=\dfrac15du$ »
+De plus, $\left\{\begin{array}{l}\text{si « }t=0\text{ », alors « }u=5\times0+2=2\text{ »}\\\text{si « }t=1\text{ », alors « }u=5\times1+2=7\text{ »}\end{array}\right.$
+
+Donc, __d'après la formule de changement de variable__,
+$$\int_0^1h(5t+2)\,dt=\int_2^7h(u)\frac15\,du$$
+Donc, par linéarité de l'intégration, [[$\displaystyle\int_0^1h(5t+2)\,dt=\frac15\int_2^7h(u)\,du$]]`,
+    },
+    {
+      id: 'changement-variable-non-affine',
+      ajoute: '2026-12-04',
+      domaine: 'analyse',
+      chapitre: 'Intégration',
+      titre: 'Changement de variable non affine',
+      motsCles: ['changement de variable', 'non affine', 'u=e^x', 'classe C1', 'strictement monotone', 'théorème de changement de variable'],
+      source: 'Exemples 8',
+      corps: String.raw`!! **Exemples 8 :** 2) Calculer $\displaystyle\int_0^1\frac{e^x}{1+e^{-x}}\,dx$ à l'aide du changement de variable « $u=e^x$ ».
+
+2) Calculons $\displaystyle\int_0^1\frac{e^x}{1+e^{-x}}\,dx$ à l'aide du changement de variable __non affine « $u=e^x$ »__
+On a :
+$$\begin{gathered}\forall x\in[0,1],\ \forall u\in\overset{\rouge{[e^0;\,e^1]}}{[1,e]},\\u=e^x\Longrightarrow x=\ln(u)\end{gathered}$$
+De plus, $u\mapsto\ln(u)$ est de classe $C^1$ sur $[1,e]$ a fortiori dérivable sur $[1,e]$ et :
+$$\forall u\in[1,e],\ \ln'(u)=\frac1u$$
+Par ailleurs, $u\mapsto\ln(u)$ est strictement monotone sur $[1,e]$.
+Donc, __d'après le théorème de changement de variable__,
+$$\begin{aligned}&\int_0^1\frac{e^x}{1+e^{-x}}\,dx\\&=\int_1^e\frac u{1+e^{-\ln(u)}}\frac1u\,du\quad(*)\end{aligned}$$
+
+Or :
+$$\begin{aligned}&\int_1^e\frac u{1+e^{-\ln(u)}}\frac1u\,du\\&=\int_1^e\frac1{1+e^{-\ln(u)}}\,du\\&=\int_1^e\frac1{1+\frac1{e^{\ln(u)}}}\,du\\&=\int_1^e\frac1{1+\frac1u}\,du\\&=\int_1^e\frac1{\frac{u+1}u}\,du\\&=\int_1^e\frac u{u+1}\,du\\&=\int_1^e\frac{u+1-1}{u+1}\,du\\&=\int_1^e\left(1-\frac1{u+1}\right)du\\&\underset{(1)}{=}\Big[u-\ln(u+1)\Big]_{u=1}^{u=e}\\&=e-\ln(e+1)-(1-\ln(2))\\&=e-1+\ln(2)-\ln(e+1)\\&=e-1+\ln\left(\frac2{e+1}\right)\end{aligned}$$
+$(1)$ : Car : $\forall u\in[1,e]$, $u+1>0$
+
+Donc, d'après $(*)$, [[$\displaystyle\int_0^1\frac{e^x}{1+e^{-x}}\,dx=e-1+\ln\left(\frac2{e+1}\right)$]]`,
+    },
+    {
+      id: 'integrale-continue-par-morceaux',
+      ajoute: '2026-12-04',
+      domaine: 'analyse',
+      chapitre: 'Intégration',
+      titre: 'Intégrale d\'une fonction continue par morceaux sur un segment',
+      motsCles: ['continue par morceaux', 'partie entière', 'limite finie à gauche et à droite', 'Chasles', 'segment'],
+      source: 'Exemple 10',
+      corps: String.raw`!! **Exemple 10 :** Calculer $\displaystyle\int_0^2\lfloor x\rfloor\,dx$, après avoir montré que cette intégrale est correctement définie.
+
+Posons, pour tout $x\in[0,2]$, $f(x)=\lfloor x\rfloor$
+Alors, $f$ est continue sur $[0,2]$ sauf en $1$ et en $2$, points sur lesquels $f$ admet une limite __finie__ à gauche et à droite
+Donc, $f$ est continue par morceaux sur $[0,2]$
+
+Donc, $\displaystyle\int_0^2\lfloor x\rfloor\,dx$ est un réel bien défini.
+Or, $$\begin{aligned}\forall x\in[0,2],\ f(x)&=\lfloor x\rfloor\\&=\left\{\begin{array}{l}0\text{ si }x\in[0,1[\\1\text{ si }x\in[1,2[\\2\text{ si }x=2\end{array}\right.\end{aligned}$$
+
+Donc, $$\begin{aligned}\int_0^2\lfloor x\rfloor\,dx&\underset{(1)}{=}\int_0^10\,dx+\int_1^21\,dx\\&=0+\Big[t\Big]_{t=1}^{t=2}\\&=0+2-1\\&=1\end{aligned}$$
+$(1)$ : D'après la définition de l'intégrale d'une fonction continue par morceaux sur un segment
+Donc, [[$\displaystyle\int_0^2\lfloor x\rfloor\,dx=1$]]`,
+    },
+    {
       id: 'equation-differentielle-ordre-2',
       ajoute: '2026-11-09',
       domaine: 'analyse',
