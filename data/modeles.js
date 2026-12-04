@@ -2544,6 +2544,104 @@ $$\forall n\in\N,\ I_{n+1}=e-(n+1)I_n$$
 Penser nécessairement à une intégration par parties.`,
     },
     {
+      id: 'fonction-integrale-domaine-definition',
+      ajoute: '2026-12-04',
+      domaine: 'analyse',
+      chapitre: 'Intégration',
+      titre: 'Domaine de définition d\'une fonction définie par une intégrale',
+      motsCles: ['domaine de définition', 'D_F', 'fonction définie par une intégrale', 'double inclusion', 'continue', 'F(x)'],
+      source: 'Cours, exercice 2',
+      corps: String.raw`!! **Exercice 2 :** (Inspiré de **EML 1996 E**)
+On considère la fonction $F$ définie par :
+$$F:x\mapsto\int_0^x\frac1{t^2+1}\,dt$$
+1) Montrer que $\mathcal D_F=\R$.
+
+1) Montrons que $\mathcal D_F=\R$.
+$\bullet$ $F$ étant manifestement une fonction de la variable réelle à valeurs dans $\R$, __$\mathcal D_F\subset\R$__
+
+$\bullet$ Soit $x\in\R$.
+Posons, pour tout $t\in\R$, $f(t)=\dfrac1{1+t^2}$
+$t\mapsto t^2+1$ est continue sur $\R$ car polynomiale
+De plus : $\forall t\in\R$, $t^2\geqslant0$
+Donc, $\forall t\in\R$, $t^2+1\geqslant1>0$
+Donc, $\forall t\in\R$, $t^2+1\neq0$
+Donc, $f$ est continue sur $\R$ en tant qu'inverse d'une telle fonction ne s'annulant pas sur $\R$.
+De plus, $\R$ est un intervalle contenant $0$ et $x$.
+Donc, $\displaystyle\int_0^xf(t)\,dt$ est un réel bien défini.
+Donc, $F(x)$ est un réel bien défini, et ce pour tout $x\in\R$
+Donc, $\R\subset\mathcal D_F$.
+
+Donc, __par double inclusion__, [[$\mathcal D_F=\R$.]]`,
+    },
+    {
+      id: 'fonction-integrale-imparite',
+      ajoute: '2026-12-04',
+      domaine: 'analyse',
+      chapitre: 'Intégration',
+      titre: 'Montrer qu\'une fonction définie par une intégrale est impaire',
+      motsCles: ['impaire', 'imparité', 'centré en 0', 'changement de variable', 'u=-t', 'variable muette', 'fonction définie par une intégrale'],
+      source: 'Cours, exercice 2',
+      corps: String.raw`!! **Exercice 2 :** (Inspiré de **EML 1996 E**)
+On considère la fonction $F$ définie par :
+$$F:x\mapsto\int_0^x\frac1{t^2+1}\,dt$$
+2) Montrer que $F$ est une fonction impaire.
+
+2) Montrons que $F$ est impaire
+$\bullet$ D'après 1), $\mathcal D_F=\R$
+Or : $\forall x\in\R$, $-x\in\R$
+Donc, $\mathcal D_F$ est « centré en $0$ ».
+
+$\bullet$ Soit $x\in\R$
+Alors,
+$$F(-x)=\int_0^{-x}\frac1{1+t^2}\,dt$$
+Effectuons le __changement de variable affine « $u=-t$ »__.
+Alors, « $t=-u$ »
+Donc, « $dt=(-1)du$ »
+Si « $t=0$ », alors « $u=-0=0$ »
+Si « $t=-x$ », alors « $u=-(-x)=x$ »
+
+Donc, __d'après le théorème de changement de variable__,
+$$\int_0^{-x}\frac1{1+t^2}\,dt=\int_0^x\frac1{1+(-u)^2}(-1)\,du$$
+Donc,
+$$\begin{aligned}F(-x)&\underset{(0)}{=}\int_0^x\frac1{1+u^2}(-1)\,du\\&\underset{(1)}{=}-\int_0^x\frac1{1+u^2}\,du\\&\underset{(2)}{=}-\int_0^x\frac1{1+t^2}\,dt\\&=-F(x)\end{aligned}$$
+$(0)$ : Par parité de $u\mapsto u^2$
+$(1)$ : Par linéarité de l'intégration
+$(2)$ : D'après le caractère muet des variables d'intégration.
+
+Donc, $F(-x)=-F(x)$, et ce pour tout $x\in\R$.
+
+Donc, d'après les deux points $\bullet$ précédents, [[$F$ est impaire]]`,
+    },
+    {
+      id: 'theoreme-fondamental-integration',
+      ajoute: '2026-12-04',
+      domaine: 'analyse',
+      chapitre: 'Intégration',
+      titre: 'Utiliser le théorème fondamental de l\'intégration',
+      motsCles: ['théorème fondamental', 'primitive', 's\'annulant en 0', 'classe C1', 'dérivée', 'F\'', 'fonction définie par une intégrale'],
+      source: 'Cours, exercice 2',
+      corps: String.raw`!! **Exercice 2 :** (Inspiré de **EML 1996 E**)
+On considère la fonction $F$ définie par :
+$$F:x\mapsto\int_0^x\frac1{t^2+1}\,dt$$
+3) (a) Montrer que $F$ est $C^1$ sur $\R$ et calculer $F'$.
+
+3) a)
+On a :
+$$\forall x\in\R,\ F(x)=\int_0^x\frac1{1+t^2}\,dt$$
+Or,
+$\bullet$ $t\mapsto\dfrac1{1+t^2}$ est continue sur $\R$ d'après 1)
+$\bullet$ $0\in\R$
+$\bullet$ $\R$ est un intervalle
+
+Donc, d'après __le théorème fondamental de l'intégration__,
+$F$ est l'unique primitive de $t\mapsto\dfrac1{1+t^2}$ sur $\R$ s'annulant en $0$.
+Donc, $F$ est en particulier dérivable sur $\R$ et :
+$$\forall x\in\R,\ F'(x)=\frac1{1+x^2}$$
+Or, $x\mapsto\dfrac1{1+x^2}$ est continue sur $\R$
+Donc, $F$ est dérivable sur $\R$ et $F'$ est continue sur $\R$
+Donc, [[$F$ est $C^1$ sur $\R$]] et [[$\forall x\in\R$, $F'(x)=\dfrac1{1+x^2}$]]`,
+    },
+    {
       id: 'equation-differentielle-ordre-2',
       ajoute: '2026-11-09',
       domaine: 'analyse',
