@@ -3761,6 +3761,53 @@ $$\begin{pmatrix}\frac13&\frac23\\[0.5ex]\frac34&\frac14\end{pmatrix}$$
 Donc, si on considère le graphe $\mathcal{G}$ défini au niveau des premières lignes de la présente réponse, alors [[$\mathcal{G}$ est un graphe probabiliste dont une représentation graphique est proposée au niveau de Ex 42 1) et la matrice de transition $\left\{\begin{array}{l}\text{associée à}\\\text{de}\end{array}\right.$ $\mathcal{G}$ est la matrice $\begin{pmatrix}\frac13&\frac23\\[0.5ex]\frac34&\frac14\end{pmatrix}$]]`,
     },
     {
+      id: 'markov-loi-xn-diagonalisation',
+      ajoute: '2026-12-09',
+      domaine: 'probabilites',
+      chapitre: 'Chaînes de Markov',
+      titre: 'Déterminer la loi de $X_n$ en diagonalisant la matrice de transition',
+      motsCles: ['chaîne de Markov', 'loi de X_n', 'V_n=V_0M^n', 'matrice de transition', 'diagonaliser', 'puissance n-ième', 'spectre', 'deux pièces'],
+      source: 'Exemple 51',
+      corps: String.raw`!! **Exemple 46 :** (Exemple introductif)
+Supposons que l'on dispose de deux pièces de monnaie numérotées respectivement 1 et 2.
+La pièce de monnaie numérotée 1 amène Pile à chaque lancer avec la probabilité $1/3$, Face avec la probabilité $2/3$.
+La pièce de monnaie numérotée 2 amène Pile à chaque lancer avec la probabilité $1/4$, Face avec la probabilité $3/4$.
+On effectue une succession illimitée de lancers selon le protocole suivant : la pièce utilisée à l'instant 0 est choisie au hasard entre les deux pièces et, pour tout $n\in\N$, si le lancer effectué à l'instant $n$ amène Face, alors le lancer effectué à l'instant $n+1$ s'effectue avec l'autre pièce.
+On suppose l'expérience aléatoire modélisée par un espace probabilisé $(\Omega,\mathcal{T},\P)$.
+Pour tout $n\in\N$, on note $X_n$ la variable aléatoire égale au numéro de la pièce utilisée à l'instant $n$.
+**Exemple 51 :** On reprend l'exemple introductif.
+
+D'après la proposition précédente et les calculs précédemment effectués, nous avons, pour tout $n\in\N$ :
+$$\begin{aligned}&\big(\P(X_n=1)\ \ \P(X_n=2)\big)\\&=V_n\\&=V_0M^n\\&=\big(\P(X_0=1)\ \ \P(X_0=2)\big)\\&\qquad\begin{pmatrix}1/3&2/3\\3/4&1/4\end{pmatrix}^n\\&=\big(\P(X_0=1)\ \ \P(X_0=2)\big)\\&\qquad\begin{pmatrix}4/12&8/12\\9/12&3/12\end{pmatrix}^n\\&=\big(\P(X_0=1)\ \ \P(X_0=2)\big)\\&\qquad\left(\frac1{12}\right)^n\begin{pmatrix}4&8\\9&3\end{pmatrix}^n\\&=\left(\frac1{12}\right)^n\big(1/2\ \ 1/2\big)\begin{pmatrix}4&8\\9&3\end{pmatrix}^n\end{aligned}$$
+Pour calculer $\begin{pmatrix}4&8\\9&3\end{pmatrix}^n$ pour tout $n\in\N$, on peut chercher à diagonaliser la matrice $A=\begin{pmatrix}4&8\\9&3\end{pmatrix}$.
+On commence par calculer le spectre de $A$.
+Pour tout $\lambda\in\R$ :
+$$\begin{aligned}&\lambda\in\Sp(A)\\\Leftrightarrow\ &A-\lambda I_2\text{ non inversible}\\\Leftrightarrow\ &\begin{pmatrix}4-\lambda&8\\9&3-\lambda\end{pmatrix}\text{ non inversible}\\\underset{(1)}{\Leftrightarrow}\ &(4-\lambda)(3-\lambda)-9\times8=0\\\Leftrightarrow\ &12-7\lambda+\lambda^2-72=0\\\Leftrightarrow\ &\lambda^2-7\lambda-60=0\\\Leftrightarrow\ &\lambda^2-(12+(-5))\lambda+12\times(-5)=0\\\Leftrightarrow\ &(\lambda-12)(\lambda+5)=0\\\Leftrightarrow\ &\lambda\in\{12\,;-5\}\end{aligned}$$
+$(1)$ : d'après la caractérisation de l'inversibilité des matrices carrées d'ordre 2 par le déterminant
+
+Ainsi, $\Sp(A)=\{12\,;-5\}$.
+$A$ est une matrice carrée d'ordre 2 et possède deux valeurs propres distinctes : $12$ et $-5$.
+Donc, par théorème (condition suffisante de diagonalisabilité (**(HP) ?** à savoir redémontrer localement), $A$ est diagonalisable.
+Des calculs routiniers non détaillés ici (le faire à titre d'exercice) nous donnent :
+$$\begin{gathered}E_{12}(A)=\Vect\left(\begin{pmatrix}1\\1\end{pmatrix}\right)\ \text{ et}\\E_{-5}(A)=\Vect\left(\begin{pmatrix}-8\\9\end{pmatrix}\right)\end{gathered}$$
+On en déduit que les familles $\left(\begin{pmatrix}1\\1\end{pmatrix}\right)$ et $\left(\begin{pmatrix}-8\\9\end{pmatrix}\right)$ respectivement libres dans $E_{12}(A)$ et $E_{-5}(A)$ en tant que familles réduites à un vecteur non nul constituent respectivement une base de $E_{12}(A)$ et de $E_{-5}(A)$.
+$A$ étant une matrice diagonalisable carrée d'ordre 2, une base de $\mathcal{M}_{2,1}(\R)$ constituée de vecteurs propres de $A$ est obtenue en concaténant les bases des sous-espaces propres précédemment explicitées.
+Ainsi, si on pose $P=\begin{pmatrix}1&-8\\1&9\end{pmatrix}$ et $D=\begin{pmatrix}12&0\\0&-5\end{pmatrix}$, alors $P$ est un inversible en tant que matrice de passage de la base canonique de $\mathcal{M}_{2,1}(\R)$ à la base propre précédemment explicitée et, par théorème :
+$$A=PDP^{-1}$$
+A l'aide d'un raisonnement par récurrence routinier non détaillé ici, on montre alors que :
+$$\begin{aligned}\forall n\in\N,\ A^n&=PD^nP^{-1}\\&=P\begin{pmatrix}12^n&0\\0&(-5)^n\end{pmatrix}P^{-1}\end{aligned}$$
+En vertu de ce qui précède, nous avons donc :
+$$\begin{aligned}&\forall n\in\N,\ \big(\P(X_n=1)\ \ \P(X_n=2)\big)\\&=\frac1{12^n}\big(1/2\ \ 1/2\big)\begin{pmatrix}1&-8\\1&9\end{pmatrix}\\&\qquad\begin{pmatrix}12^n&0\\0&(-5)^n\end{pmatrix}\begin{pmatrix}1&-8\\1&9\end{pmatrix}^{-1}\end{aligned}$$
+Des calculs non détaillés donnent alors :
+$$\begin{aligned}&\forall n\in\N,\\&\big(\P(X_n=1)\ \ \P(X_n=2)\big)=(u_n\ \ v_n)\end{aligned}$$
+où :
+$$\begin{gathered}u_n=\frac9{17}-\frac1{34}\left(-\frac5{12}\right)^n\ \text{ et}\\v_n=\frac8{17}+\frac1{34}\left(-\frac5{12}\right)^n\end{gathered}$$
+On en déduit que :
+[[pour tout $n\in\N$, la loi de $X_n$ nous est donnée par $X_n(\Omega)=\{1;2\}$ :
+$$\P(X_n=1)=\frac9{17}-\frac1{34}\left(-\frac5{12}\right)^n$$
+$$\P(X_n=2)=\frac8{17}+\frac1{34}\left(-\frac5{12}\right)^n$$]]`,
+    },
+    {
       id: 'loi-stationnaire-chaine-markov',
       ajoute: '2026-11-29',
       domaine: 'probabilites',
