@@ -3726,6 +3726,41 @@ Donc, $X\hookrightarrow\mathcal{B}(\P(A))$
 Donc, [[$\begin{cases}X\text{ est certaine égale à 0 si }A\text{ est impossible}\\X\text{ est certaine égale à 1 si }A\text{ est certain}\\X\hookrightarrow\mathcal{B}(\P(A))\text{ sinon}\end{cases}$]]`,
     },
     {
+      id: 'graphe-probabiliste-matrice-transition',
+      ajoute: '2026-12-09',
+      domaine: 'probabilites',
+      chapitre: 'Chaînes de Markov',
+      titre: 'Montrer qu\'un graphe est probabiliste et donner sa matrice de transition',
+      motsCles: ['graphe probabiliste', 'graphe fini orienté', 'poids des arcs', 'matrice de transition', 'naturellement associée', 'S, A, p'],
+      source: 'Exemple 43',
+      corps: String.raw`!! **Exemples 42 :** Exemple de représentation graphique d'un graphe probabiliste d'ordre 2 :
+@@img/graphe-markov-exemple-53.png|Graphe probabiliste à deux sommets 1 et 2 : boucle 1/3 sur 1, de 1 vers 2 : 2/3, de 2 vers 1 : 3/4, boucle 1/4 sur 2.@@
+**Exemple 43 :** Donner la matrice de transition naturellement associée à chacun des graphes probabilistes représentés dans les exemples précédents.
+
+1) Posons $\mathcal{G}=(S,A,p)$
+où l'on a posé $S=\ent12$
+$A=\{(1,1),(1,2),(2,1),(2,2)\}$
+et où $p$ désigne l'application de $A$ dans $\R$ définie par :
+$$\left\{\begin{array}{l}p((1,1))=\frac13\\[0.5ex]p((1,2))=\frac23\\[0.5ex]p((2,1))=\frac34\\[0.5ex]p((2,2))=\frac14\end{array}\right.$$
+
+Alors, $\mathcal{G}$ est un graphe probabiliste.
+En effet :
+$\bullet$ $(S,A)$ est un graphe fini orienté
+($S$ est un ensemble fini non vide et $A$ est un sous-ensemble de $S^2$, autrement dit de l'ensemble des couples d'éléments de $S$)
+$\bullet$ La somme des poids des arcs issus de chaque sommet $=1$.
+En effet $S=\ent12$ et
+$$\left\{\begin{aligned}p((1,1))+p((1,2))&=\frac13+\frac23=1\\p((2,1))+p((2,2))&=\frac34+\frac14=1\end{aligned}\right.$$
+$\bullet$ $p$ est à valeurs dans $\R_+$
+
+Par définition de $A$, et de $S$,
+$\forall(i,j)\in S^2$, $(i,j)\in A$,
+la matrice de transition associée à $\mathcal{G}$ est la matrice carrée d'ordre 2 $\big(p((i,j))\big)_{(i,j)\in\ent12^2}$
+autrement dit la matrice
+$$\begin{pmatrix}\frac13&\frac23\\[0.5ex]\frac34&\frac14\end{pmatrix}$$
+
+Donc, si on considère le graphe $\mathcal{G}$ défini au niveau des premières lignes de la présente réponse, alors [[$\mathcal{G}$ est un graphe probabiliste dont une représentation graphique est proposée au niveau de Ex 42 1) et la matrice de transition $\left\{\begin{array}{l}\text{associée à}\\\text{de}\end{array}\right.$ $\mathcal{G}$ est la matrice $\begin{pmatrix}\frac13&\frac23\\[0.5ex]\frac34&\frac14\end{pmatrix}$]]`,
+    },
+    {
       id: 'loi-stationnaire-chaine-markov',
       ajoute: '2026-11-29',
       domaine: 'probabilites',
