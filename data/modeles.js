@@ -2170,6 +2170,131 @@ Or, d'après 1)d), $\dim(\operatorname{Im}(f))=2$
 Donc, par théorème, [[$((-1,-1,0),(4,2,2))$ est une base de $\operatorname{Im}(f)$]]`,
     },
     {
+      id: 'rang-endomorphisme-matrice',
+      ajoute: '2026-12-11',
+      domaine: 'algebre',
+      chapitre: 'Applications linéaires',
+      titre: 'Déterminer le rang d\'un endomorphisme associé à une matrice',
+      motsCles: ['rang', 'rg(f)', 'endomorphisme', 'matrice dans la base canonique', 'Vect des colonnes', 'dimension'],
+      source: 'Cours, exercice 9',
+      corps: String.raw`!! **Exercice 9 :** On considère la matrice $A=\begin{pmatrix}-1&4&2\\-1&2&1\\0&2&1\end{pmatrix}$
+On considère $f$ l'endomorphisme de $\R^3$ dont $A$ est la matrice dans la base canonique $\mathcal{B}_r$ de $\R^3$.
+Déterminer le rang de $f$.
+
+Par définition, $\operatorname{Mat}_{\mathcal{B}_c}(f)=A$ $(*)$
+On a :
+$$\begin{aligned}&\rg(f)\\&\underset{(1)}{=}\rg\left(\operatorname{Mat}_{\mathcal{B}_c}(f)\right)\\&\underset{(2)}{=}\rg(A)\\&\underset{(3)}{=}\rg\left(\begin{pmatrix}-1&4&2\\-1&2&1\\0&2&1\end{pmatrix}\right)\\&\underset{(4)}{=}\dim\left(\Vect\left(\begin{pmatrix}-1&4&2\\-1&2&1\\0&2&1\end{pmatrix}\right)\right)\\&=\dim\Bigg(\Vect\Bigg(\begin{pmatrix}-1\\-1\\0\end{pmatrix},\\&\qquad2\begin{pmatrix}2\\1\\1\end{pmatrix},\begin{pmatrix}2\\1\\1\end{pmatrix}\Bigg)\Bigg)\\&\underset{(5)}{=}\dim\left(\Vect\left(\begin{pmatrix}-1\\-1\\0\end{pmatrix},\begin{pmatrix}2\\1\\1\end{pmatrix}\right)\right)\\&\underset{(6)}{=}2\end{aligned}$$
+$(1)$ : Par théorème
+$(2)$ : D'après $(*)$
+$(3)$ : Par définition de $A$
+$(4)$ : Par définition du rang d'une matrice
+$(5)$ : Par propriété de « $\Vect$ »
+$(6)$ : Test de liberté non détaillé
+
+Donc, [[$\rg(f)=2$]]`,
+    },
+    {
+      id: 'matrice-application-deux-bases',
+      ajoute: '2026-12-11',
+      domaine: 'algebre',
+      chapitre: 'Applications linéaires',
+      titre: 'Déterminer la matrice d\'une application linéaire relativement à deux bases',
+      motsCles: ['matrice d\'une application linéaire', 'deux bases', 'base canonique', 'R^4', 'R^3', 'Mat_{B4,B3}(f)', 'coordonnées'],
+      source: 'Cours, exemple 23',
+      corps: String.raw`!! **Exemple 23 :** Déterminer la matrice de l'application linéaire $f:\begin{array}{rcl}\R^4&\longrightarrow&\R^3\\(x,y,z,t)&\longmapsto&(x+y,y+z,z+t)\end{array}$ relativement à la base canonique de $\R^4$ et à celle de $\R^3$
+
+Notons $\mathcal{B}_4$ la base canonique de $\R^4$
+Notons $\mathcal{B}_3$ la base canonique de $\R^3$
+On a : $\left\{\begin{array}{l}\mathcal{B}_4=\big((1,0,0,0),(0,1,0,0),(0,0,1,0),(0,0,0,1)\big)\\\mathcal{B}_3=\big((1,0,0),(0,1,0),(0,0,1)\big)\end{array}\right.$
+On admet que l'application $f$ définie dans l'énoncé est une application linéaire de $\R^4$ dans $\R^3$
+Explicitons $\operatorname{Mat}_{\mathcal{B}_4,\mathcal{B}_3}(f)$
+
+On a :
+$$\begin{aligned}&\bullet\ f(1,0,0,0)\\&=(1+0,0+0,0+0)\\&=(1,0,0)\\&=\underline{1}(1,0,0)+\underline{0}(0,1,0)+\underline{0}(0,0,1)\end{aligned}$$
+$$\begin{aligned}&\bullet\ f(0,1,0,0)\\&=(0+1,1+0,0+0)\\&=(1,1,0)\\&=1(1,0,0)+1(0,1,0)+0(0,0,1)\end{aligned}$$
+$$\begin{aligned}&\bullet\ f(0,0,1,0)\\&=(0+0,0+1,1+0)\\&=(0,1,1)\\&=0(1,0,0)+1(0,1,0)+1(0,0,1)\end{aligned}$$
+$$\begin{aligned}&\bullet\ f(0,0,0,1)\\&=(0+0,0+0,0+1)\\&=(0,0,1)\\&=0(1,0,0)+0(0,1,0)+1(0,0,1)\end{aligned}$$
+Donc, [[$\operatorname{Mat}_{\mathcal{B}_4,\mathcal{B}_3}(f)=\begin{pmatrix}1&1&0&0\\0&1&1&0\\0&0&1&1\end{pmatrix}$ où $\mathcal{B}_4$ et $\mathcal{B}_3$ désignent respectivement la base canonique de $\R^4$ et de $\R^3$]]`,
+    },
+    {
+      id: 'matrice-identite-matrice-passage',
+      ajoute: '2026-12-11',
+      domaine: 'algebre',
+      chapitre: 'Applications linéaires',
+      titre: 'Montrer que $\\operatorname{Mat}_{\\mathcal{B}\',\\mathcal{B}}(\\operatorname{Id}_E)=\\mathcal{P}_{\\mathcal{B},\\mathcal{B}\'}$',
+      motsCles: ['matrice de passage', 'identité', 'Id_E', 'changement de base', 'classique', 'Mat_{B\',B}(Id_E)'],
+      source: 'Cours, exercice 11',
+      corps: String.raw`!! **Exercice 11 :** Soit $E$ un espace vectoriel réel.
+Soient $\mathcal{B}$ et $\mathcal{B}'$ deux bases de $E$.
+A quoi correspond la matrice $\operatorname{Mat}_{\mathcal{B}',\mathcal{B}}(\operatorname{Id}_E)$ ?
+
+Dans ce qui suit, on suppose que $\dim(E)\neq0$
+Posons $n=\dim(E)$
+Alors, $n\in\N^*$
+Or, $\mathcal{B}$ et $\mathcal{B}'$ sont deux bases de $E$.
+Donc, $\mathcal{B}$ et $\mathcal{B}'$ sont deux familles de vecteurs de $E$, de cardinal $n$, par théorème et par définition de $n$.
+Donc, on dispose de $(e_1,\dots,e_n)\in E^n$ et de $(e_1',\dots,e_n')\in E^n$ tels que :
+$$\begin{array}{l}\mathcal{B}=(e_1,\dots,e_n)\\\mathcal{B}'=(e_1',\dots,e_n')\end{array}$$
+
+Par ailleurs, $\operatorname{Id}_E\in\mathcal{L}(E)$
+Donc, $\operatorname{Mat}_{\mathcal{B}',\mathcal{B}}(\operatorname{Id}_E)$ est la matrice carrée d'ordre $n$ dont la $j$-ième colonne est égale à la matrice des coordonnées de $\operatorname{Id}_E(e_j')$, autrement dit de $e_j'$, dans la base $\mathcal{B}$ de $E$, et ce pour tout $j\in\ent1n$.
+Or, par définition, $\mathcal{P}_{\mathcal{B},\mathcal{B}'}$ est la matrice carrée d'ordre $n$ dont la $j$-ième colonne est égale à la matrice colonne des coordonnées de $e_j'$ dans la base $\mathcal{B}$ de $E$, et ce pour tout $j\in\ent1n$.
+
+Ainsi, [[$\operatorname{Mat}_{\mathcal{B}',\mathcal{B}}(\operatorname{Id}_E)=\mathcal{P}_{\mathcal{B},\mathcal{B}'}$]]`,
+    },
+    {
+      id: 'formule-changement-base',
+      ajoute: '2026-12-11',
+      domaine: 'algebre',
+      chapitre: 'Applications linéaires',
+      titre: 'Matrice de $f$ dans une base à partir de sa matrice dans une autre base (formule de changement de base)',
+      motsCles: ['formule de changement de base', 'matrice de passage', 'P_{B,B\'}', 'inverse', 'Mat_B(f)', 'Mat_{B\'}(f)'],
+      source: 'Cours, exemples 20, 1) b)',
+      corps: String.raw`b) Par définition, $f\in\mathcal{L}(\R^2)$
+De plus, $\mathcal{B}$ et $\mathcal{B}'$ sont deux bases de $\R^2$.
+Donc, __d'après la formule de changement de base__,
+$$\operatorname{Mat}_{\mathcal{B}}(f)=\mathcal{P}_{\mathcal{B},\mathcal{B}'}\operatorname{Mat}_{\mathcal{B}'}(f)\,\mathcal{P}_{\mathcal{B}',\mathcal{B}}$$
+Or, par théorème, $\mathcal{P}_{\mathcal{B}',\mathcal{B}}$ est inversible d'inverse $(\mathcal{P}_{\mathcal{B},\mathcal{B}'})$
+De plus, par définition de $f$, $\operatorname{Mat}_{\mathcal{B}'}(f)=A$
+Donc, $\operatorname{Mat}_{\mathcal{B}}(f)=\mathcal{P}_{\mathcal{B},\mathcal{B}'}A\,(\mathcal{P}_{\mathcal{B},\mathcal{B}'})^{-1}$
+
+Explicitons $\mathcal{P}_{\mathcal{B},\mathcal{B}'}$
+D'après 1), $\mathcal{B}'=\big((1,1),(1,-1)\big)$
+D'après l'énoncé, $\mathcal{B}=\big((1,0),(0,1)\big)$
+On a :
+$$\begin{array}{l}\bullet\ (1,1)=\underline{1}(1,0)+\underline{1}(0,1)\\\bullet\ (1,-1)=1(1,0)+(-1)(0,1)\end{array}$$
+Donc, $\mathcal{P}_{\mathcal{B},\mathcal{B}'}=\begin{pmatrix}1&1\\1&-1\end{pmatrix}$
+De plus, d'après un calcul d'inverse (non détaillé), on a :
+$$(\mathcal{P}_{\mathcal{B},\mathcal{B}'})^{-1}=\frac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}$$
+Ainsi,
+$$\begin{aligned}&\operatorname{Mat}_{\mathcal{B}}(f)\\&=\begin{pmatrix}1&1\\1&-1\end{pmatrix}\begin{pmatrix}2&0\\0&3\end{pmatrix}\frac12\begin{pmatrix}1&1\\1&-1\end{pmatrix}\\&=(\dots)\\&=\frac12\begin{pmatrix}5&-1\\-1&5\end{pmatrix}\end{aligned}$$
+Ainsi, [[$\operatorname{Mat}_{\mathcal{B}}(f)=\dfrac12\begin{pmatrix}5&-1\\-1&5\end{pmatrix}$]]`,
+    },
+    {
+      id: 'matrices-semblables-meme-endomorphisme',
+      ajoute: '2026-12-11',
+      domaine: 'algebre',
+      chapitre: 'Applications linéaires',
+      titre: 'Montrer que deux matrices représentant le même endomorphisme sont semblables',
+      motsCles: ['semblables', 'matrices semblables', 'même endomorphisme', 'deux bases', 'formule de changement de base', 'Mat_C(f)'],
+      source: 'Cours, exercice 10, 3) (a)',
+      corps: String.raw`!! **Exercice 10 :** On considère la matrice $A=\begin{pmatrix}-1&4&2\\-1&2&1\\0&2&1\end{pmatrix}$.
+On considère $f$ l'endomorphisme de $\R^3$ dont $A$ est la matrice dans la base canonique $\mathcal{B}$ de $\R^3$.
+On note $u=(1,0,1)$, $v=(1,1,0)$ et $w=(1,1,1)$.
+On note $\mathcal{C}=(u,v,w)$.
+1) Montrer que $\mathcal{C}$ est une base de $\R^3$.
+2) Déterminer la matrice $T=\operatorname{Mat}_{\mathcal{C}}(f)$.
+3) (a) Justifier que $A$ et $T$ sont semblables.
+
+3)a) D'après 1), $\mathcal{C}$ est une base de $\R^3$
+De plus, $\mathcal{B}$ est une base de $\R^3$
+Par ailleurs, $f\in\mathcal{L}(\R^3)$
+De plus, $\left\{\begin{array}{ll}A=\operatorname{Mat}_{\mathcal{B}}(f)&\text{par définition de }f\\T=\operatorname{Mat}_{\mathcal{C}}(f)&\text{d'après 2)}\end{array}\right.$
+
+Donc $A$ et $T$ représentent le même endomorphisme dans des bases de $\R^3$ éventuellement différentes.
+Donc, par théorème (conséquence de la formule de changement de base), [[$A$ et $T$ sont semblables.]]`,
+    },
+    {
       id: 'bijectivite-noyau-image-endomorphisme',
       ajoute: '2026-11-09',
       domaine: 'algebre',
