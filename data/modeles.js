@@ -2900,6 +2900,129 @@ Donc, d'après le caractère muet des variables d'intégration,
 [[$\displaystyle\int_{-\infty}^{+\infty}e^{-t^2}\,dt$ converge de valeur $\sqrt\pi$]]`,
     },
     {
+      id: 'critere-comparaison-inegalite-integrale-impropre',
+      ajoute: '2026-12-11',
+      domaine: 'analyse',
+      chapitre: 'Intégration',
+      titre: 'Critère de comparaison par inégalité dans une intégrale impropre',
+      motsCles: ['intégrale impropre', 'intégrale généralisée', 'nature', 'critère de comparaison', 'inégalité', 'majoration', 'fonctions positives', 'Riemann', 'e^{-t}/t^2'],
+      source: 'Cours, exemples 17',
+      corps: String.raw`!! **Exemples 17 :**
+1) Déterminer la nature de l'intégrale impropre (en $+\infty$) $\displaystyle\int_1^{+\infty}\frac{e^{-t}}{t^2}\,dt$.
+
+1) $t\mapsto-t$ est continue sur $\R$ (car affine) à valeurs dans $\R$.
+$t\mapsto e^t$ est continue sur $\R$
+Donc, par composition, $t\mapsto e^{-t}$ est continue sur $\R$, a fortiori sur $[1,+\infty[$.
+Donc, $t\mapsto t^2$ est continue sur $\R$ car polynomiale, a fortiori sur $[1,+\infty[$.
+De plus, $\forall t\geqslant1,\ t^2\underset{(1)}{\geqslant}1>0$
+> $(1)$ : Conséquence de la croissance de $t\mapsto t^2$ sur $\R^+$.
+
+Donc :
+$$\forall t\geqslant1,\ t^2\neq0.$$
+Donc, $t\mapsto\dfrac{e^{-t}}{t^2}$ est continue sur $[1,+\infty[$ en tant que quotient de telles fonctions dont le dénominateur ne s'annule pas sur $[1,+\infty[$.
+Donc, l'intégrale $\displaystyle\int_1^{+\infty}\frac{e^{-t}}{t^2}\,dt$ n'est impropre qu'en $+\infty$.
+
+Soit $t\geqslant1$.
+Alors, $t\geqslant0$
+Donc, $-t\leqslant0$
+Donc, par croissance de $\exp$ sur $\R$, $e^{-t}\leqslant e^0$
+Or, $e^0=1$
+Donc, $e^{-t}\leqslant1$
+Or, $\dfrac1{t^2}\geqslant0$
+Donc, $\dfrac{e^{-t}}{t^2}\leqslant\dfrac1{t^2}$
+Or, $\left\{\begin{array}{l}e^{-t}\geqslant0\\t^2>0\end{array}\right.$
+Donc, $\dfrac{e^{-t}}{t^2}\geqslant0$
+
+Donc : $\displaystyle\forall t\geqslant1,\ 0\leqslant\frac{e^{-t}}{t^2}\leqslant\frac1{t^2}$
+
+De plus, $\displaystyle\int_1^{+\infty}\frac1{t^2}\,dt$ converge en tant qu'__intégrale de Riemann impropre en $+\infty$ ($1>0$) de paramètre__ $2$ et $2>1$.
+
+Donc, __d'après un critère de comparaison (par inégalité)__ dans le contexte de l'intégration généralisée en $+\infty$, de fonctions positives, [[$\displaystyle\int_1^{+\infty}\frac{e^{-t}}{t^2}\,dt$ converge]]`,
+    },
+    {
+      id: 'critere-comparaison-negligeabilite-integrale-impropre',
+      ajoute: '2026-12-11',
+      domaine: 'analyse',
+      chapitre: 'Intégration',
+      titre: 'Critère de comparaison par négligeabilité dans une intégrale impropre',
+      motsCles: ['intégrale impropre', 'intégrale généralisée', 'nature', 'critère de comparaison', 'négligeabilité', 'petit o', 'o(1/t^2)', 'croissances comparées', 'fonctions positives', 'Riemann', 'exp(-racine t)'],
+      source: 'Cours, exemples 18',
+      corps: String.raw`!! **Remarque 37 :** Très souvent, on appliquera (i) avec $g:t\mapsto\dfrac1{t^\alpha}$ où $\alpha$ est un réel strictement plus grand que $1$ judicieusement choisi (« $\alpha=2$ » fonctionnera le plus souvent).
+**Exemples 18 :** Montrer que $\displaystyle\int_0^{+\infty}\exp\left(-\sqrt t\right)dt$ est convergente.
+
+Montrons que $\displaystyle\int_0^{+\infty}e^{-\sqrt t}\,dt$ est convergente.
+$t\mapsto\sqrt t$ est continue sur $\R_+$ à valeurs dans $\R$.
+Donc, $t\mapsto-\sqrt t$ est continue sur $\R_+$ à valeurs dans $\R$.
+De plus, $\exp$ est continue sur $\R$.
+Donc, par composition, $t\mapsto e^{-\sqrt t}$ est continue sur $\R_+$
+Donc, $\displaystyle\int_0^{+\infty}e^{-\sqrt t}\,dt$ n'est impropre qu'en $+\infty$.
+
+Montrons que :
+$$e^{-\sqrt t}\underset{t\to+\infty}{=}o\left(\frac1{t^2}\right)$$
+On a :
+$$\begin{aligned}&\forall t\geqslant1,\ \frac1{t^2}\neq0\text{ et}\\&\frac{e^{-\sqrt t}}{\frac1{t^2}}=t^2e^{-\sqrt t}\\&=\frac{t^2}{e^{\sqrt t}}\\&\underset{(1)}{=}\frac{\left(\left(\sqrt t\right)^2\right)^2}{e^{\sqrt t}}\\&=\frac{\left(\sqrt t\right)^4}{e^{\sqrt t}}\end{aligned}$$
+$(1)$ : Par propriété, $\forall t\geqslant0,\ \left(\sqrt t\right)^2=t$
+
+Or, $\left\{\begin{array}{l}\displaystyle\lim_{t\to+\infty}\sqrt t=+\infty\\\displaystyle\lim_{t\to+\infty}\frac{t^4}{e^t}=0\text{ par croissances comparées }(4>0)\end{array}\right.$
+Donc, par composition, $\displaystyle\lim_{t\to+\infty}\frac{\left(\sqrt t\right)^4}{e^{\sqrt t}}=0$
+Donc, $\displaystyle\lim_{t\to+\infty}\frac{e^{-\sqrt t}}{\frac1{t^2}}=0$
+Donc, par théorème, $\displaystyle e^{-\sqrt t}\underset{t\to+\infty}{=}o\left(\frac1{t^2}\right)$
+
+De plus, $\displaystyle\int_1^{+\infty}\frac1{t^2}\,dt$ converge en tant qu'__intégrale de Riemann impropre en $+\infty$ ($1>0$) de paramètre__ $2$ et $2>1$.
+
+De plus : $\forall t\geqslant1,\ \left\{\begin{array}{l}\dfrac1{t^2}\geqslant0\\e^{-\sqrt t}\geqslant0\end{array}\right.$
+
+Donc, __d'après un critère de comparaison (par négligeabilité)__ dans le contexte de l'intégration généralisée en $+\infty$ de fonctions positives,
+$$\int_1^{+\infty}e^{-\sqrt t}\,dt\text{ converge.}$$
+Or, $t\mapsto e^{-\sqrt t}$ est continue sur $[0,+\infty[$
+
+Donc, [[$\displaystyle\int_0^{+\infty}e^{-\sqrt t}\,dt$ converge]]`,
+    },
+    {
+      id: 'imparite-integrale-impropre',
+      ajoute: '2026-12-11',
+      domaine: 'analyse',
+      chapitre: 'Intégration',
+      titre: 'Exploiter la parité ou l\'imparité de l\'intégrande d\'une intégrale impropre',
+      motsCles: ['intégrale impropre', 'doublement impropre', 'intégrale généralisée', 'parité', 'imparité', 'impaire', 'centrée en 0', 'critère de comparaison', 'équivalence', 'Riemann', 'valeur 0'],
+      source: 'Cours, exercice 5',
+      corps: String.raw`!! **Exercice 5 :** Montrer que l'intégrale doublement impropre $\displaystyle\int_{-\infty}^{+\infty}\frac t{t^8+t^4+1}\,dt$ est une intégrale convergente dont on donnera la valeur.
+
+$t\mapsto t^8+t^4+1$ et $t\mapsto t$ sont continues sur $\R$ car polynomiales.
+Or, $\forall t\in\R,\ t^8+t^4+1\geqslant1>0$
+Donc, $\forall t\in\R,\ t^8+t^4+1\neq0$
+Donc, $t\mapsto\dfrac t{t^8+t^4+1}$ est continue sur $\R$ en tant que quotient de deux telles fonctions dont le dénominateur ne s'annule pas sur $\R$.
+Donc, l'intégrale $\displaystyle\int_{-\infty}^{+\infty}\frac t{t^8+t^4+1}\,dt$ est doublement impropre en $-\infty$ et $+\infty$.
+
+$t\mapsto\dfrac t{t^8+t^4+1}$ a pour domaine de définition $\R$ et $\R$ est une partie de $\R$ centrée en $0$.
+
+De plus :
+$$\begin{aligned}&\forall t\in\R,\ \frac{-t}{(-t)^8+(-t)^4+1}\\&\underset{(1)}{=}\frac{-t}{t^8+t^4+1}\\&=-\frac t{t^8+t^4+1}\end{aligned}$$
+$(1)$ : Par parité de $t\mapsto t^8$ et $t\mapsto t^4$ induite par la parité des entiers $8$ et $4$.
+
+Donc : $\begin{array}{rcl}\R&\to&\R\\t&\mapsto&\dfrac t{t^8+t^4+1}\end{array}$ est impaire (A).
+
+Montrons que : $\displaystyle\int_0^{+\infty}\frac t{t^8+t^4+1}\,dt$ (qui n'est impropre qu'en $+\infty$) converge.
+
+$t\mapsto t^8+t^4+1$ est polynomiale de monôme dominant $t^8$.
+Donc, par théorème, $t^8+t^4+1\underset{t\to+\infty}{\sim}t^8$
+Donc, par passage à l'inverse ($\forall t\geqslant1,\ t^8+t^4+1\neq0$), $\dfrac1{t^8+t^4+1}\underset{t\to+\infty}{\sim}\dfrac1{t^8}$
+Donc, par produit, $\dfrac t{t^8+t^4+1}\underset{t\to+\infty}{\sim}\dfrac t{t^8}$
+Or, $\forall t\geqslant1,\ \dfrac t{t^8}=\dfrac1{t^7}$
+Donc, $\dfrac t{1+t^8+t^4}\underset{t\to+\infty}{\sim}\dfrac1{t^7}$
+
+De plus : $\forall t\geqslant1,\ \left\{\begin{array}{l}\dfrac t{t^8+t^4+1}\geqslant0\\\dfrac1{t^7}\geqslant0\end{array}\right.$
+
+Par ailleurs, $\displaystyle\int_1^{+\infty}\frac1{t^7}$ converge en tant qu'__intégrale de Riemann impropre en $+\infty$ ($1>0$) de paramètre__ $7$ et $7>1$
+
+Donc, __d'après un critère de comparaison (par équivalence) dans le contexte de l'intégration généralisée__ en $+\infty$ de fonctions positives,
+$$\int_1^{+\infty}\frac t{t^8+t^4+1}\,dt\text{ converge.}$$
+De plus, $t\mapsto\dfrac t{t^8+t^4+1}$ est continue sur $\R$.
+Donc, $\displaystyle\int_0^{+\infty}\frac t{t^8+t^4+1}\,dt$ converge (B)
+
+Donc, d'après (A) et (B), par théorème, [[$\displaystyle\int_{-\infty}^{+\infty}\frac t{t^8+t^4+1}\,dt$ converge de valeur $0$.]]`,
+    },
+    {
       id: 'equation-differentielle-ordre-2',
       ajoute: '2026-11-09',
       domaine: 'analyse',
