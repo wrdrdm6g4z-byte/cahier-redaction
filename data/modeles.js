@@ -2872,13 +2872,40 @@ Donc, [[$\displaystyle\int_1^{+\infty}\frac{(t-1)^n}{t^{n+2}}\,dt$ converge de v
     {
       id: 'changement-variable-affine-integrale-impropre',
       ajoute: '2026-12-11',
+      modifie: '2026-12-11',
       domaine: 'analyse',
       chapitre: 'Intégration',
       titre: 'Changement de variable affine dans une intégrale impropre',
-      motsCles: ['intégrale impropre', 'intégrale généralisée', 'changement de variable', 'affine', 'intégrale de Gauss', 'exp(-t²)', 'racine de pi'],
+      motsCles: ['intégrale impropre', 'intégrale généralisée', 'changement de variable', 'affine', 'intégrale de Gauss', 'exp(-t²)', 'racine de pi', 'te^{-lambda t}', 'lambda'],
       source: 'Cours, exemples 16',
       corps: String.raw`!! **Exemples 16 :**
 2) A l'aide de l'intégrale de Gauss, montrer que $\displaystyle\int_{-\infty}^{+\infty}\exp\left(-t^2\right)dt$ converge et préciser sa valeur.
+
+1) Soit $\lambda>0$.
+D'après ex 14), l'intégrale impropre en $+\infty$ $\displaystyle\int_0^{+\infty}te^{-t}\,dt$ converge de valeur $1$. $(*)$
+Montrons alors que $\displaystyle\int_0^{+\infty}te^{-\lambda t}\,dt$ converge et précisons sa valeur.
+
+Effectuons le changement de variable __affine__ « $u=\lambda t$ » au niveau de l'intégrale impropre en $+\infty$ $\displaystyle\int_0^{+\infty}te^{-\lambda t}\,dt$
+On a :
+> « $u=\lambda t$ »
+
+Donc, « $t=\dfrac1\lambda\,u$ » et « $dt=\dfrac1\lambda\,du$ »
+
+De plus,
+> si « $t=0$ », alors « $u=\lambda\times0=0$ »
+> si « $t\longrightarrow+\infty$ » alors « $u\longrightarrow+\infty$ » (car $\lambda>0$)
+
+Donc, d'après $(*)$ et __le théorème de changement de variable affine__ (non constant) dans le cadre de l'intégration généralisée en $+\infty$,
+$$\int_0^{+\infty}\frac1\lambda\,u\,e^{-u}\,\frac1\lambda\,du\text{ converge et}$$
+$$\begin{aligned}&\int_0^{+\infty}te^{-\lambda t}\,dt\\&=\int_0^{+\infty}\frac1\lambda\,u\,e^{-u}\,\frac1\lambda\,du\end{aligned}$$
+Donc, d'après $(*)$, $\displaystyle\int_0^{+\infty}u\,e^{-u}\,du$ converge de valeur $1$.
+
+Donc, par linéarité de l'intégration généralisée en $+\infty$,
+$$\begin{aligned}&\int_0^{+\infty}\frac1{\lambda^2}\,u\,e^{-u}\,du\text{ converge}\\&\text{de valeur }\frac1{\lambda^2}\times1\end{aligned}$$
+Donc, $\displaystyle\int_0^{+\infty}\frac1{\lambda^2}\,u\,e^{-u}\,du$ converge de valeur $\dfrac1{\lambda^2}$.
+
+Donc, d'après le caractère muet des variables d'intégration,
+[[$\displaystyle\int_0^{+\infty}te^{-\lambda t}\,dt$ converge de valeur $1/\lambda^2$, et ce pour tout $\lambda>0$.]]
 
 2) Par théorème (Intégrale de Gauss), $\displaystyle\int_{-\infty}^{+\infty}e^{-\frac{t^2}2}\,dt$ converge de valeur $\sqrt{2\pi}$ $(*)$
 
