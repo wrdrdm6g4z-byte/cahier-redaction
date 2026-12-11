@@ -2701,6 +2701,65 @@ $(1)$ : $\forall x\in[0,3[$, $\sqrt{x^2}\underset{(1)}{=}|x|\underset{(2)}{=}x$
 Donc, [[$G$ est de classe $C^1$ sur $[0,3[$ et, $\forall x\in[0,3[$, $G'(x)=\dfrac{4x^2}{\sqrt{9-x^2}}-\dfrac{2\sqrt x}{\sqrt{9-x}}$]]`,
     },
     {
+      id: 'inegalite-integrale-somme',
+      ajoute: '2026-12-11',
+      domaine: 'analyse',
+      chapitre: 'Intégration',
+      titre: 'Établir une inégalité entre une intégrale et une somme',
+      motsCles: ['somme', 'intégrale', 'sommation membre à membre', 'relation de Chasles généralisée', 'comparaison série-intégrale', 'Bertrand'],
+      source: 'Cours, exercice 4',
+      corps: String.raw`!! **Exercice 4 :** (Inspiré de **EML 1992 E**)
+On considère la fonction de la variable réelle à valeurs réelles $f$ définie par :
+$$f:t\mapsto\frac1{t\ln(t)}$$
+2) Montrer que :
+$$\begin{aligned}&\forall k\geqslant2,\ \frac1{(k+1)\ln(k+1)}\\&\leqslant\int_k^{k+1}\frac1{t\ln(t)}\,dt\leqslant\frac1{k\ln(k)}\end{aligned}$$
+3) En déduire que :
+$$\forall n\geqslant2,\ \int_2^{n+1}\frac1{t\ln(t)}\,dt\leqslant\sum_{k=2}^n\frac1{k\ln(k)}$$
+
+3) Soit $n\geqslant2$.
+Alors, $\ent2n\subset\llbracket2,+\infty\llbracket$
+Donc, d'après 2) :
+$$\begin{aligned}&\forall k\in\ent2n,\ \frac1{(k+1)\ln(k+1)}\\&\leqslant\int_k^{k+1}\frac1{t\ln(t)}\,dt\leqslant\frac1{k\ln(k)}\end{aligned}$$
+Donc, __par sommation membre à membre des inégalités__
+$$\begin{aligned}&\sum_{k=2}^n\frac1{(k+1)\ln(k+1)}\\&\leqslant\sum_{k=2}^n\int_k^{k+1}\frac1{t\ln(t)}\,dt\\&\leqslant\sum_{k=2}^n\frac1{k\ln(k)}\end{aligned}$$
+Donc, en particulier :
+$$\sum_{k=2}^n\int_k^{k+1}\frac1{t\ln(t)}\,dt\leqslant\sum_{k=2}^n\frac1{k\ln(k)}$$
+Or, __d'après la relation de Chasles (généralisée)__
+$$\sum_{k=2}^n\int_k^{k+1}\frac1{t\ln(t)}\,dt=\int_2^{n+1}\frac1{t\ln(t)}\,dt$$
+Donc, [[$\displaystyle\int_2^{n+1}\frac1{t\ln(t)}\,dt\leqslant\sum_{k=2}^n\frac1{k\ln(k)}$, et ce pour tout $n\geqslant2$]]`,
+    },
+    {
+      id: 'comparaison-serie-integrale',
+      ajoute: '2026-12-11',
+      domaine: 'analyse',
+      chapitre: 'Intégration',
+      titre: 'Comparaison série-intégrale',
+      motsCles: ['comparaison série-intégrale', 'nature d\'une série', 'divergente', 'série de Bertrand', 'théorème de comparaison', 'ln(ln(n))', '1/(k ln k)'],
+      source: 'Cours, exercice 4',
+      corps: String.raw`!! **Exercice 4 :** (Inspiré de **EML 1992 E**)
+On considère la fonction de la variable réelle à valeurs réelles $f$ définie par :
+$$f:t\mapsto\frac1{t\ln(t)}$$
+3) En déduire que :
+$$\forall n\geqslant2,\ \int_2^{n+1}\frac1{t\ln(t)}\,dt\leqslant\sum_{k=2}^n\frac1{k\ln(k)}$$
+4) En déduire la nature de la série $\displaystyle\sum_{k\geqslant2}\frac1{k\ln(k)}$, appelée Série de Bertrand de paramètres $(1,1)$.
+
+4) Soit $n\geqslant2$.
+D'après 3), $\displaystyle\int_2^{n+1}\frac1{t\ln(t)}\,dt\leqslant\sum_{k=2}^n\frac1{k\ln(k)}$
+Or :
+$$\begin{aligned}&\int_2^{n+1}\frac1{t\ln(t)}\,dt\\&=\int_2^{n+1}\frac{1/t}{\ln(t)}\,dt\\&\underset{(1)}{=}\Big[\ln(\ln(t))\Big]_{t=2}^{t=n+1}\\&=\ln(\ln(n+1))-\ln(\ln(2))\end{aligned}$$
+$(1)$ : $\forall t\in[2,n+1]$, $\ln(t)>0$
+Ainsi,
+$$\begin{aligned}&\ln(\ln(n+1))-\ln(\ln(2))\\&\leqslant\sum_{k=2}^n\frac1{k\ln(k)},\quad(*)\end{aligned}$$
+et ce pour tout $n\geqslant2$.
+Or, $\left\{\begin{array}{l}\displaystyle\lim_{n\to+\infty}(n+1)=+\infty\\\displaystyle\lim_{+\infty}\ln=+\infty\end{array}\right.$
+Donc, par composition puis somme :
+$$\begin{aligned}&\lim_{n\to+\infty}\big(\ln(\ln(n+1))-\ln(\ln(2))\big)\\&=+\infty\end{aligned}$$
+Donc, d'après $(*)$ et __un théorème de comparaison dans le contexte des suites réelles__
+$$\lim_{n\to+\infty}\sum_{k=2}^n\frac1{k\ln(k)}\text{ existe et vaut }+\infty.$$
+Donc, $\displaystyle\lim_{n\to+\infty}\sum_{k=2}^n\frac1{k\ln(k)}$ existe et n'est pas finie.
+Donc, [[la série $\displaystyle\sum_{k\geqslant2}\frac1{k\ln(k)}$ est divergente.]]`,
+    },
+    {
       id: 'equation-differentielle-ordre-2',
       ajoute: '2026-11-09',
       domaine: 'analyse',
