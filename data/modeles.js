@@ -2760,6 +2760,146 @@ Donc, $\displaystyle\lim_{n\to+\infty}\sum_{k=2}^n\frac1{k\ln(k)}$ existe et n'e
 Donc, [[la série $\displaystyle\sum_{k\geqslant2}\frac1{k\ln(k)}$ est divergente.]]`,
     },
     {
+      id: 'positivite-integrale-impropre',
+      ajoute: '2026-12-11',
+      domaine: 'analyse',
+      chapitre: 'Intégration',
+      titre: 'Positivité de l\'intégration généralisée',
+      motsCles: ['intégrale impropre', 'intégrale généralisée', 'signe', 'positivité', 'Riemann', 'converge'],
+      source: 'Cours, exemple 12',
+      corps: String.raw`!! **Exemple 12 :** Déterminer le signe de l'intégrale impropre $\displaystyle\int_1^{+\infty}\frac3{t^3}\,dt$ après avoir justifié son caractère convergent.
+
+$\displaystyle\int_1^{+\infty}\frac3{t^3}\,dt$ converge en tant qu'__intégrale de Riemann impropre en $+\infty$__ de paramètre $3$ et $3>1$, à une constante multiplicative près ($3$).
+
+De plus,
+$$\forall t\geqslant1,\ \begin{array}{l}3\geqslant0\\t^3>0\end{array}$$
+Donc : $\displaystyle\forall t\geqslant1,\ \frac3{t^3}\geqslant0$
+
+De plus, $\displaystyle\int_1^{+\infty}\frac3{t^3}\,dt$ converge.
+
+Donc, __par propriété de positivité de l'intégration généralisée en $+\infty$__, $\displaystyle\int_1^{+\infty}\frac3{t^3}\,dt\geqslant0$
+
+Donc, [[l'intégrale impropre en $+\infty$ $\displaystyle\int_1^{+\infty}\frac3{t^3}\,dt$ converge et sa valeur a un signe positif.]]`,
+    },
+    {
+      id: 'ipp-integrale-impropre',
+      ajoute: '2026-12-11',
+      domaine: 'analyse',
+      chapitre: 'Intégration',
+      titre: 'Utiliser l\'intégration par parties dans une intégrale impropre',
+      motsCles: ['intégrale impropre', 'intégrale généralisée', 'intégration par parties', 'IPP', 'converge', 'valeur', 'te^{-t}', 'croissances comparées'],
+      source: 'Cours, exemple 14',
+      corps: String.raw`!! **Exemple 14 :** Montrer que l'intégrale $\displaystyle\int_0^{+\infty}t\exp(-t)\,dt$ converge et donner sa valeur.
+
+Montrons que $\displaystyle\int_0^{+\infty}te^{-t}\,dt$ converge et calculons sa valeur.
+
+$t\mapsto-t$ est continue sur $\R_+$ à valeurs dans $\R$
+$t\mapsto e^t$ est continue sur $\R$
+Donc, par composition, $t\mapsto e^{-t}$ est continue sur $\R_+$
+Donc, par produit, $t\mapsto te^{-t}$ est continue sur $\R_+$.
+Donc, $\displaystyle\int_0^{+\infty}te^{-t}\,dt$ n'est impropre qu'en $+\infty$.
+
+Soit $x\geqslant0$.
+Posons :
+$$\forall t\in\R_+,\ \left\{\begin{array}{l}u(t)=-e^{-t}\\v(t)=t\end{array}\right.$$
+Alors, $u$ et $v$ sont $C^1$ sur $\R_+$, a fortiori dérivables sur $\R_+$ et :
+$$\forall t\in\R_+,\ \left\{\begin{array}{l}u'(t)=e^{-t}\\v'(t)=1\end{array}\right.$$
+Donc, __d'après la formule d'intégration par parties__, $(*)$
+$$\begin{aligned}&\int_0^xte^{-t}\,dt\\&=\int_0^xv(t)u'(t)\,dt\\&\underset{(*)}{=}\Big[-te^{-t}\Big]_{t=0}^{t=x}-\int_0^x1(-e^{-t})\,dt\\&=-xe^{-x}+\int_0^xe^{-t}\,dt\\&=-xe^{-x}+\Big[-e^{-t}\Big]_{t=0}^{t=x}\\&=-xe^{-x}+(-e^{-x}+1)\\&=-e^{-x}(x+1)+1\\&=1-e^{-x}-\frac x{e^x}\end{aligned}$$
+Donc :
+$$\begin{aligned}&\forall x\geqslant0,\\&\int_0^xte^{-t}\,dt=1-e^{-x}-\frac x{e^x}\quad(**)\end{aligned}$$
+Or, $\left\{\begin{array}{l}\displaystyle\lim_{x\to+\infty}(-x)=-\infty\\\displaystyle\lim_{x\to-\infty}e^x=0\end{array}\right.$
+Donc, par composition, $\displaystyle\lim_{x\to+\infty}e^{-x}=0$
+De plus, par __croissances comparées__, $\displaystyle\lim_{x\to+\infty}\frac x{e^x}=0$.
+Donc, par produit puis sommes,
+$$\begin{aligned}&\lim_{x\to+\infty}1-e^{-x}-\frac x{e^x}\\&=1+(-1)\times0+(-1)\times0\\&=1+0+0\\&=1\end{aligned}$$
+Donc, d'après $(**)$, $\displaystyle\lim_{x\to+\infty}\int_0^xte^{-t}\,dt$ existe, est finie et vaut $1$.
+
+Donc, [[$\displaystyle\int_0^{+\infty}te^{-t}\,dt$ converge de valeur $1$.]]`,
+    },
+    {
+      id: 'changement-variable-non-affine-integrale-impropre',
+      ajoute: '2026-12-11',
+      domaine: 'analyse',
+      chapitre: 'Intégration',
+      titre: 'Changement de variable non affine dans une intégrale impropre',
+      motsCles: ['intégrale impropre', 'intégrale généralisée', 'changement de variable', 'non affine', 'u = 1/t', 'converge', 'valeur'],
+      source: 'Cours, exemple 15',
+      corps: String.raw`!! **Exemple 15 :** Montrer que, pour tout $n\in\N$, l'intégrale $\displaystyle\int_1^{+\infty}\frac{(t-1)^n}{t^{n+2}}\,dt$ converge et donner sa valeur.
+**Indication** : On pourra effectuer le changement de variable « $u=\dfrac1t$ ».
+
+Soit $n\in\N$.
+$t\mapsto(t-1)^n$ est continue sur $\R$ (car polynomiale), a fortiori sur $[1,+\infty[$.
+$t\mapsto t^{n+2}$ est continue sur $\R$ (car polynomiale), a fortiori sur $[1,+\infty[$.
+
+De plus,
+$$\forall t\geqslant1,\ t^{n+2}\geqslant1^{n+2}$$
+(conséquence de la croissance de $x\mapsto x^{n+2}$ sur $\R_+$ ($n+2\geqslant0$))
+
+Donc :
+$$\forall t\in[1,+\infty[,\ t^{n+2}\neq0$$
+Donc,
+> $\displaystyle t\mapsto\frac{(t-1)^n}{t^{n+2}}$ est continue sur $[1,+\infty[$ en tant que quotient de telles fonctions dont le dénominateur ne s'annule pas sur $[1,+\infty[$.
+
+Donc, $\displaystyle\int_1^{+\infty}\frac{(t-1)^n}{t^{n+2}}\,dt$ n'est impropre qu'en $+\infty$.
+
+Soit $x\geqslant1$.
+Effectuons le __changement de variable non affine__ dans $\displaystyle\int_1^x\frac{(t-1)^n}{t^{n+2}}\,dt$ : « $u=\dfrac1t$ »
+On a :
+$$\begin{aligned}&\forall t\in[1,x],\ \forall u\in\left[\frac1x,1\right],\\&u=\frac1t\iff t=\frac1u\end{aligned}$$
+De plus, $u\mapsto\dfrac1u$ est $C^1$ sur $\left[\dfrac1x,1\right]$ a fortiori dérivable sur $\left[\dfrac1x,1\right]$ de dérivée $u\mapsto-\dfrac1{u^2}$.
+De plus, $u\mapsto1/u$ est strictement décroissante sur $[1/x,1]$.
+Donc, d'après __le théorème de changement de variable__, $(*)$
+$$\begin{aligned}&\int_1^x\frac{(t-1)^n}{t^{n+2}}\,dt\\&\underset{(*)}{=}\int_{1/1}^{1/x}\frac{\left(\frac1u-1\right)^n}{\left(\frac1u\right)^{n+2}}\left(-\frac1{u^2}\,du\right)\\&=\int_1^{1/x}\frac{\frac{(1-u)^n}{u^n}}{\frac1{u^{n+2}}}\left(-\frac1{u^2}\,du\right)\\&=\int_1^{1/x}\frac{(1-u)^n}{u^n}\,u^{n+2}\left(-\frac1{u^2}\,du\right)\\&\underset{(1)}{=}-\int_1^{1/x}(1-u)^n\,du\\&\underset{(2)}{=}\int_{1/x}^1(1-u)^n\,du\\&=\int_{1/x}^1-(-1)(1-u)^n\,du\\&\underset{(3)}{=}\left[-\frac{(1-u)^{n+1}}{n+1}\right]_{u=1/x}^{u=1}\\&=-\frac{(1-1)^{n+1}}{n+1}+\frac{\left(1-\frac1x\right)^{n+1}}{n+1}\\&\underset{(4)}{=}-\frac0{n+1}+\frac1{n+1}\times\left(1-\frac1x\right)^{n+1}\\&=\frac1{n+1}\times\left(1-\frac1x\right)^{n+1}\end{aligned}$$
+$(1)$ : Par linéarité de l'intégration
+$(2)$ : Par propriété de l'intégration
+$(3)$ : Car $n\in\N$
+$(4)$ : Comme $n\in\N$, $n+1\in\N^*$ et donc $0^{n+1}=0$
+
+Donc,
+$$\begin{aligned}&\forall x\geqslant1,\\&\int_1^x\frac{(t-1)^n}{t^{n+2}}\,dt\\&=\frac1{n+1}\times\left(1-\frac1x\right)^{n+1}\quad(*)\end{aligned}$$
+Or, $\displaystyle\lim_{x\to+\infty}\frac1x=0$
+Donc, par produit puis somme, $\displaystyle\lim_{x\to+\infty}\left(1-\frac1x\right)=1+(-1)\times0=1$
+Or, $\displaystyle\lim_{x\to1}x^{n+1}\underset{(1)}{=}1^{n+1}=1$
+> $(1)$ : Par continuité en $1$ de $x\mapsto x^{n+1}$.
+
+Donc, par composition puis produit,
+$$\begin{aligned}&\lim_{x\to+\infty}\frac1{n+1}\left(1-\frac1x\right)^{n+1}\\&=\frac1{n+1}\times1\\&=\frac1{n+1}\end{aligned}$$
+Donc, d'après $(*)$, $\displaystyle\lim_{x\to+\infty}\int_1^x\frac{(t-1)^n}{t^{n+2}}\,dt$ existe, est finie, et vaut $\dfrac1{n+1}$.
+
+Donc, [[$\displaystyle\int_1^{+\infty}\frac{(t-1)^n}{t^{n+2}}\,dt$ converge de valeur $\dfrac1{n+1}$, et ce pour tout $n\in\N$.]]`,
+    },
+    {
+      id: 'changement-variable-affine-integrale-impropre',
+      ajoute: '2026-12-11',
+      domaine: 'analyse',
+      chapitre: 'Intégration',
+      titre: 'Changement de variable affine dans une intégrale impropre',
+      motsCles: ['intégrale impropre', 'intégrale généralisée', 'changement de variable', 'affine', 'intégrale de Gauss', 'exp(-t²)', 'racine de pi'],
+      source: 'Cours, exemples 16',
+      corps: String.raw`!! **Exemples 16 :**
+2) A l'aide de l'intégrale de Gauss, montrer que $\displaystyle\int_{-\infty}^{+\infty}\exp\left(-t^2\right)dt$ converge et préciser sa valeur.
+
+2) Par théorème (Intégrale de Gauss), $\displaystyle\int_{-\infty}^{+\infty}e^{-\frac{t^2}2}\,dt$ converge de valeur $\sqrt{2\pi}$ $(*)$
+
+Effectuons le changement de variable __affine__ « $t=\sqrt2\,u$ » au niveau de l'intégrale impropre susmentionnée dont on sait qu'elle converge.
+
+Alors, « $u=\dfrac1{\sqrt2}\,t$ » et « $dt=\sqrt2\,du$ »
+
+De plus, si « $t\longrightarrow+\infty$ », alors « $u\longrightarrow+\infty$ »
+comme $\dfrac1{\sqrt2}>0$ si « $t\longrightarrow-\infty$ », alors « $u\longrightarrow-\infty$ »
+
+Donc, d'après $(*)$ et par théorème (changement de variable affine non constant dans le contexte de l'intégration généralisée en $-\infty$ et en $+\infty$),
+$$\int_{-\infty}^{+\infty}e^{-\frac{(\sqrt2u)^2}2}\sqrt2\,du\text{ converge et}$$
+$$\begin{aligned}&\int_{-\infty}^{+\infty}e^{-\frac{t^2}2}\,dt\\&=\int_{-\infty}^{+\infty}e^{-\frac{(\sqrt2u)^2}2}\sqrt2\,du\end{aligned}$$
+Donc, __par linéarité de l'intégration généralisée__,
+$$\begin{aligned}&\int_{-\infty}^{+\infty}\frac1{\sqrt2}\sqrt2\,e^{-u^2}\,du\text{ converge}\\&\text{de valeur }\frac1{\sqrt2}\sqrt{2\pi}\end{aligned}$$
+Donc, $\displaystyle\int_{-\infty}^{+\infty}e^{-u^2}\,du$ converge de valeur $\sqrt\pi$
+
+Donc, d'après le caractère muet des variables d'intégration,
+[[$\displaystyle\int_{-\infty}^{+\infty}e^{-t^2}\,dt$ converge de valeur $\sqrt\pi$]]`,
+    },
+    {
       id: 'equation-differentielle-ordre-2',
       ajoute: '2026-11-09',
       domaine: 'analyse',
