@@ -4200,6 +4200,27 @@ Donc, $X\hookrightarrow\mathcal{B}(\P(A))$
 Donc, [[$\begin{cases}X\text{ est certaine égale à 0 si }A\text{ est impossible}\\X\text{ est certaine égale à 1 si }A\text{ est certain}\\X\hookrightarrow\mathcal{B}(\P(A))\text{ sinon}\end{cases}$]]`,
     },
     {
+      id: 'justifier-chaine-markov',
+      ajoute: '2026-12-12',
+      domaine: 'probabilites',
+      chapitre: 'Chaînes de Markov',
+      titre: 'Justifier qu\'une suite de variables aléatoires définit une chaîne de Markov',
+      motsCles: ['chaîne de Markov', 'homogène', 'définit une chaîne de Markov', 'propriété de Markov', 'probabilités conditionnelles', 'protocole', 'mobile'],
+      corps: String.raw`Justifions que $(X_n)_{n\in\N}$ définit une chaîne de Markov.
+
+> • $(X_n)_{n\in\N}$ est, par hypothèse, une suite de variables aléatoires réelles définies sur le même espace probabilisé $(\Omega,\mathcal{T},\P)$.
+
+> • Par définition des $X_n$ ($n\in\N$) et d'après le protocole de déplacement du mobile proposé dans l'énoncé, pour tout $n\in\N$, $X_n(\Omega)\subset\ent14$.
+
+> • pour tout $n\in\N$, la valeur prise par $X_{n+1}$ ne dépend que de celle prise par $X_n$ et de son « choix aléatoire de déplacement » à l'instant $n+1$.
+Ainsi (sous réserve d'existence des probabilités conditionnelles mises en jeu) :
+$$\begin{aligned}&\forall n\in\N,\\&\forall(x_0,\dots,x_{n+1})\in\ent14^{n+2},\\&\P_{[X_0=x_0]\cap\dots\cap[X_n=x_n]}(X_{n+1}=x_{n+1})\\&=\P_{[X_n=x_n]}(X_{n+1}=x_{n+1})\end{aligned}$$
+
+> • pour tout $(i,j)\in\ent14^2$, la suite réelle $\left(\P_{[X_n=i]}(X_{n+1}=j)\right)_{n\in\N}$ est, sous réserve qu'elle soit bien définie, constante (plus précisément, constante égale à $p$ ou constante égale à $1-2p$ en vertu du protocole).
+
+En vertu des points précédents, [[$(X_n)_{n\in\N}$ définit une chaîne de Markov (homogène).]]`,
+    },
+    {
       id: 'graphe-probabiliste-matrice-transition',
       ajoute: '2026-12-09',
       domaine: 'probabilites',
