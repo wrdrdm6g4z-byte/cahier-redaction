@@ -3,7 +3,7 @@ window.CAHIER = {
   chapitres: {
     algebre: ['Espaces vectoriels', 'Matrices', 'Applications linéaires', 'Réduction'],
     analyse: ['Fonctions', 'Intégration', 'Équations différentielles', 'Suites', 'Séries'],
-    probabilites: ['Espaces probabilisés', 'Dénombrement', 'Variables aléatoires', 'Chaînes de Markov'],
+    probabilites: ['Espaces probabilisés', 'Dénombrement', 'Variables aléatoires', 'Variables aléatoires à densité', 'Chaînes de Markov'],
     informatique: ['Simulation d’expériences aléatoires : le cas discret'],
   },
 
@@ -1415,6 +1415,33 @@ En vertu du théorème de la bijection, $f$ réalise une bijection de l'interval
 Or, comme $n\in\N^*$, $n\in[1,+\infty[$.
 Donc, $n$ possède un unique antécédent dans $[0,1[$ par $f$.
 Ainsi, [[il existe un seul réel de $[0,1[$, noté $u_n$ tel que $f(u_n)=n$, et ce pour tout $n\in\N^*$]]`,
+    },
+    {
+      id: 'bijection-reciproque-explicite',
+      ajoute: '2026-12-13',
+      domaine: 'analyse',
+      chapitre: 'Fonctions',
+      titre: 'Montrer qu\'une fonction réalise une bijection et expliciter sa réciproque',
+      motsCles: ['bijection', 'réciproque', 'théorème de la bijection', 'strictement croissante', 'résolution d\'équation', 'h^{-1}'],
+      source: 'Concours blanc n° 1 (2024-2025), problème 3, question 9) (a)',
+      corps: String.raw`!! 9) (a) Montrer que $x\mapsto1-\dfrac1{1+x}$ réalise une bijection strictement croissante de $\R_+$ sur $[0,1[$ de réciproque $y\mapsto\dfrac y{1-y}$.
+
+9) (a) Montrons que $x\mapsto1-\dfrac1{1+x}$ réalise une bijection strictement croissante de $\R_+$ sur $[0,1[$ de réciproque $y\mapsto\dfrac y{1-y}$.
+L'application $h:x\mapsto1-\dfrac1{1+x}$ est dérivable sur $\R_+$ comme combinaison linéaire de telles fonctions ($x\mapsto\dfrac1{1+x}$ est dérivable sur $\R_+$ en tant qu'inverse d'une telle fonction (fonction affine) ne s'annulant pas sur $\R_+$) et :
+$$\begin{aligned}&\forall x\in\R_+,\\&h'(x)=0-\left(-\frac1{(1+x)^2}\right)=\frac1{(1+x)^2}\end{aligned}$$
+Or, $\forall x\in\R_+,\ (1+x)^2>0$.
+Donc,
+$$\forall x\in\R_+,\ h'(x)>0$$
+Donc, par théorème, $h$ est strictement croissante sur $\R_+$.
+$h$ étant dérivable sur $\R_+$, $h$ est continue sur $\R_+$.
+Enfin, $h(0)=1-\dfrac1{1+0}=0$ et, par somme, produit, passage à l'inverse, produit et somme : $\lim\limits_{+\infty}h=1$.
+Ainsi, __d'après le théorème de la bijection__, $h$ réalise une bijection strictement croissante de l'intervalle $\R_+$ sur l'intervalle $h(\R_+)$ et
+$$\begin{aligned}h(\R_+)&=\left[h(0),\lim_{+\infty}h\right[\\&=[0,1[\end{aligned}$$
+Par ailleurs :
+$$\begin{aligned}&\forall y\in[0,1[,\ \forall x\in\R_+,\\&1-\frac1{1+x}=y\Leftrightarrow1-y=\frac1{1+x}\\&\phantom{1-\frac1{1+x}=y}\underset{(1)}{\Leftrightarrow}\frac1{1-y}=1+x\\&\phantom{1-\frac1{1+x}=y}\Leftrightarrow x=\frac1{1-y}-1\\&\phantom{1-\frac1{1+x}=y}\Leftrightarrow x=\frac y{1-y}\end{aligned}$$
+$(1)$ : $\forall y\in[0,1[,\ 1-y\neq0$
+
+Ainsi, [[$x\mapsto1-\dfrac1{1+x}$ réalise une bijection strictement croissante de $\R_+$ sur $[0,1[$ de réciproque $y\mapsto\dfrac y{1-y}$.]]`,
     },
 
     // Analyse, p. 7 et page suivante
@@ -4200,12 +4227,201 @@ Donc, $X\hookrightarrow\mathcal{B}(\P(A))$
 Donc, [[$\begin{cases}X\text{ est certaine égale à 0 si }A\text{ est impossible}\\X\text{ est certaine égale à 1 si }A\text{ est certain}\\X\hookrightarrow\mathcal{B}(\P(A))\text{ sinon}\end{cases}$]]`,
     },
     {
+      id: 'montrer-densite-probabilite',
+      ajoute: '2026-12-13',
+      domaine: 'probabilites',
+      chapitre: 'Variables aléatoires à densité',
+      titre: 'Montrer qu\'une fonction est une densité de probabilité',
+      motsCles: ['densité de probabilité', 'positive', 'continue sauf en un nombre fini de points', 'intégrale converge de valeur 1', 'quatre points'],
+      source: 'Concours blanc n° 1 (2024-2025), problème 3, question 6)',
+      corps: String.raw`!! Dans ce problème, on considère la fonction $f$ définie sur $\R$ par :
+$$\forall t\in\R,\ f(t)=\left\{\begin{array}{ll}0&\text{si }t<0\\\dfrac1{(1+t)^2}&\text{si }t\geqslant0\end{array}\right.$$
+6) Montrer que $f$ est une densité de probabilité.
+
+6) Montrons que $f$ est une densité de probabilité.
+
+> • __$f$ est une fonction de la variable réelle à valeurs réelles définie sur $\R$__ ;
+
+> • __$f$ est continue sur $\R$ sauf éventuellement en $0$__ :
+D'après 2), $f$ est continue sur $\R^*$.
+
+> • __$f$ est positive sur $\R$.__
+En effet :
+Soit $t\in\R$.
+$*$ **1er cas** : $t<0$.
+Alors, $f(t)=0$.
+Donc, $f(t)\geqslant0$.
+$*$ **2ème cas** : $t\geqslant0$.
+Alors, $f(t)=\dfrac1{(1+t)^2}$.
+Or, $(1+t)^2>0$.
+Donc, $f(t)>0$.
+Donc, $f(t)\geqslant0$.
+Ainsi, $f(t)\geqslant0$, et ce pour tout $t\in\R$.
+
+> • __L'intégrale $\displaystyle\int_{-\infty}^{+\infty}f(t)\,dt$ converge de valeur $1$.__
+$*$ $f$ étant identiquement nulle sur $\R_-^*$, $\displaystyle\int_{-\infty}^0f(t)\,dt$ converge de valeur $0$.
+$*$ Soit $x\geqslant0$.
+Alors :
+$$\begin{aligned}\int_0^xf(t)\,dt&=\int_0^x\frac1{(1+t)^2}\,dt\\&=\left[-\frac1{1+t}\right]_{t=0}^{t=x}\\&=-\frac1{1+x}-\left(-\frac1{1+0}\right)\\&=1-\frac1{1+x}\end{aligned}$$
+Nous avons : $\lim\limits_{x\to+\infty}(x+1)=+\infty$.
+Donc, par passage à l'inverse, puis produit puis somme :
+$$\lim_{x\to+\infty}\left(1-\frac1{1+x}\right)=1$$
+Ainsi, $\displaystyle\lim_{x\to+\infty}\int_0^xf(t)\,dt$ existe, est finie et vaut $1$.
+Donc, $\displaystyle\int_0^{+\infty}f(t)\,dt$ converge de valeur $1$.
+Ainsi, en vertu des deux points précédents, $\displaystyle\int_{-\infty}^{+\infty}f(t)\,dt$ converge de valeur
+$$\begin{aligned}&\int_{-\infty}^{+\infty}f(t)\,dt\\&=\int_{-\infty}^0f(t)\,dt+\int_0^{+\infty}f(t)\,dt\\&=0+1=1\end{aligned}$$
+
+Ainsi, en vertu des quatre points précédents, par théorème, [[$f$ est une densité de probabilité.]]`,
+    },
+    {
+      id: 'fonction-repartition-densite',
+      ajoute: '2026-12-13',
+      domaine: 'probabilites',
+      chapitre: 'Variables aléatoires à densité',
+      titre: 'Déterminer la fonction de répartition d\'une variable à densité',
+      motsCles: ['fonction de répartition', 'F_X', 'densité', 'relation de Chasles', 'disjonction des cas', 'intégrale de -∞ à x'],
+      source: 'Concours blanc n° 1 (2024-2025), problème 3, question 7)',
+      corps: String.raw`!! Dans ce problème, on considère la fonction $f$ définie sur $\R$ par :
+$$\forall t\in\R,\ f(t)=\left\{\begin{array}{ll}0&\text{si }t<0\\\dfrac1{(1+t)^2}&\text{si }t\geqslant0\end{array}\right.$$
+6) Montrer que $f$ est une densité de probabilité.
+Dans ce qui suit, on considère une variable aléatoire à densité $X$ définie sur un espace probabilisé $(\Omega,\mathcal{T},\P)$ dont $f$ est une densité.
+7) (a) Justifier que, pour tout $x\geqslant0$, $\displaystyle\int_{-\infty}^xf(t)\,dt$ converge et préciser sa valeur.
+(b) En déduire la fonction de répartition $F_X$ de la variable aléatoire $X$.
+
+7) (a) Justifions que, pour tout $x\geqslant0$, $\displaystyle\int_{-\infty}^xf(t)\,dt$ converge et préciser sa valeur.
+Soit $x\geqslant0$.
+D'après 1), $f$ est une densité de probabilité.
+Donc, $\displaystyle\int_{-\infty}^xf(t)\,dt$ converge, et __la relation de Chasles__ $(\star)$ donne (les intégrales impropres mises en jeu étant convergentes) :
+$$\begin{aligned}&\int_{-\infty}^xf(t)\,dt\\&=\int_{-\infty}^0f(t)\,dt+\int_0^xf(t)\,dt\quad(\star)\\&\underset{(1)}{=}\int_{-\infty}^00\,dt+\int_0^x\frac1{(t+1)^2}\,dt\\&=0+\int_0^x\frac1{(t+1)^2}\,dt\\&=\left[-\frac1{1+t}\right]_{t=0}^{t=x}\\&=-\frac1{1+x}+1\\&=1-\frac1{1+x}\end{aligned}$$
+$(1)$ : comme $x\geqslant0$, $[0,x]\subset\R_+$, et on utilise alors la définition de $f$
+
+Ainsi, [[pour tout $x\geqslant0$, l'intégrale $\displaystyle\int_{-\infty}^xf(t)\,dt$ converge et $\displaystyle\int_{-\infty}^xf(t)\,dt=1-\frac1{1+x}$.]]
+
+(b) Déduisons-en la fonction de répartition $F_X$ de $X$.
+$X$ est une variable aléatoire à densité dont $f$ est une densité.
+Donc, par théorème, pour tout $x\in\R$, l'intégrale $\displaystyle\int_{-\infty}^xf(t)\,dt$ converge de valeur $F_X(x)$.
+Soit $x\in\R$.
+__Raisonnons par disjonction des cas__ :
+
+> • **1er cas** : $x<0$.
+Alors, $]-\infty,x]\subset\R_-^*$.
+Ainsi, $\forall t\in\,]-\infty,x],\ f(t)=0$.
+Ainsi :
+$$\begin{aligned}F_X(x)&=\int_{-\infty}^xf(t)\,dt\\&=\int_{-\infty}^x0\,dt\\&=0\end{aligned}$$
+
+> • **2ème cas** : $x\geqslant0$
+Alors, d'après 2) (a) :
+$$F_X(x)=\int_{-\infty}^xf(t)\,dt=1-\frac1{1+x}$$
+
+Ainsi, [[$\forall x\in\R,\ F_X(x)=\left\{\begin{array}{ll}0&\text{si }x<0\\1-\dfrac1{1+x}&\text{si }x\geqslant0\end{array}\right.$]]`,
+    },
+    {
+      id: 'esperance-densite-non-existence',
+      ajoute: '2026-12-13',
+      domaine: 'probabilites',
+      chapitre: 'Variables aléatoires à densité',
+      titre: 'Montrer qu\'une variable à densité n\'admet pas d\'espérance',
+      motsCles: ['espérance', 'converge absolument', 'tf(t)', 'critère de comparaison par équivalence', 'Riemann', 'diverge', 'si et seulement si'],
+      source: 'Concours blanc n° 1 (2024-2025), problème 3, question 8)',
+      corps: String.raw`!! Dans ce problème, on considère la fonction $f$ définie sur $\R$ par :
+$$\forall t\in\R,\ f(t)=\left\{\begin{array}{ll}0&\text{si }t<0\\\dfrac1{(1+t)^2}&\text{si }t\geqslant0\end{array}\right.$$
+On considère une variable aléatoire à densité $X$ définie sur un espace probabilisé $(\Omega,\mathcal{T},\P)$ dont $f$ est une densité.
+8) (a) Étudier la nature de l'intégrale impropre $\displaystyle\int_0^{+\infty}tf(t)\,dt$.
+(b) $X$ admet-elle une espérance ?
+
+8) (a) Étudions la nature de l'intégrale impropre $\displaystyle\int_0^{+\infty}tf(t)\,dt$.
+$t\mapsto tf(t)$ étant continue par morceaux sur $[0,+\infty[$ en tant que produit de deux telles fonctions, l'intégrale $\displaystyle\int_0^{+\infty}tf(t)\,dt$ n'est impropre qu'en $+\infty$.
+Nous avons :
+$$\forall t\in\in\R_+,\ tf(t)=t\frac1{(1+t)^2}$$
+Or, $t\mapsto t+1$ est une fonction polynomiale de monôme dominant $t\mapsto t$.
+Donc, par théorème :
+$$t+1\underset{t\to+\infty}{\sim}t$$
+Donc, élévation à la puissance $2$ $(\in\N)$, passage à l'inverse, produit et simplifications :
+$$tf(t)\underset{t\to+\infty}{\sim}\frac1t$$
+Or, $\displaystyle\int_1^{+\infty}\frac1t\,dt$ diverge en tant qu'__intégrale de Riemann impropre en $+\infty$ de paramètre $1$__ avec $1\leqslant1$.
+De plus, $\forall t\geqslant1,\ tf(t)\geqslant0$ et $\dfrac1t\geqslant0$.
+Donc, __d'après un critère de comparaison (par équivalence)__ dans le contexte de l'intégration généralisée de fonctions positives, nous en déduisons que $\displaystyle\int_1^{+\infty}tf(t)\,dt$ diverge.
+Donc, nécessairement, [[$\displaystyle\int_0^{+\infty}tf(t)\,dt$ diverge.]]
+
+(b) $X$ est une variable aléatoire à densité dont $f$ est une densité.
+Alors :
+$X$ admet une espérance
+si et seulement si $\displaystyle\int_{-\infty}^{+\infty}tf(t)\,dt$ converge absolument
+si et seulement si $\displaystyle\int_0^{+\infty}tf(t)\,dt$ converge absolument $(1)$
+si et seulement si $\displaystyle\int_0^{+\infty}tf(t)\,dt$ converge $(2)$
+$(1)$ : car $\forall t\in\R_-^*,\ tf(t)=t\times0=0$
+$(2)$ : par positivité de l'intégrande sur $\R_+$ : $\forall t\in\R_+,\ tf(t)\geqslant0$
+
+Or, d'après 3) (a), $\displaystyle\int_0^{+\infty}tf(t)\,dt$ diverge, et ne converge donc pas.
+En vertu des équivalences précédentes, on en déduit que [[$X$ ne possède pas d'espérance.]]`,
+    },
+    {
+      id: 'meme-loi-fonction-repartition',
+      ajoute: '2026-12-13',
+      domaine: 'probabilites',
+      chapitre: 'Variables aléatoires à densité',
+      titre: 'Montrer que deux variables aléatoires suivent la même loi (fonction de répartition)',
+      motsCles: ['même loi', 'fonction de répartition', 'caractérise la loi', 'loi uniforme', 'U([0,1[)', 'bijection réciproque', 'F_X = F_Y'],
+      source: 'Concours blanc n° 1 (2024-2025), problème 3, question 9) (b)',
+      corps: String.raw`!! On considère une variable aléatoire à densité $X$ définie sur un espace probabilisé $(\Omega,\mathcal{T},\P)$, de fonction de répartition $F_X:x\mapsto\left\{\begin{array}{ll}0&\text{si }x<0\\1-\dfrac1{1+x}&\text{si }x\geqslant0\end{array}\right.$ (question 7) (b)).
+9) Soit $U$ une variable définie sur $(\Omega,\mathcal{T},\P)$ suivant la loi $\mathcal{U}([0,1[)$.
+On pose $Y=\dfrac U{1-U}$ et l'on admet que $Y$ est une variable aléatoire définie sur $(\Omega,\mathcal{T},\P)$.
+(a) Montrer que $x\mapsto1-\dfrac1{1+x}$ réalise une bijection strictement croissante de $\R_+$ sur $[0,1[$ de réciproque $y\mapsto\dfrac y{1-y}$.
+(b) En déduire que $X$ et $Y$ suivent la même loi.
+
+(b) Montrons que $X$ et $Y$ suivent la même loi.
+Pour ce faire, montrons que $X$ et $Y$ possèdent la même fonction de répartition.
+Notons $h$ l'application qui à tout $x\in\R_+$ associe le réel de $[0,1[$ $1-\dfrac1{1+x}$.
+D'après 9) (a), $h$ est bijective et $\forall y\in[0,1[,\ h^{-1}(y)=\dfrac y{1-y}$.
+Soit $y\in\R$.
+Nous avons :
+$$\begin{aligned}F_Y(y)&=\P(Y\leqslant y)\\&=\P\left(\frac U{1-U}\leqslant y\right)\\&\underset{(1)}{=}\P\left(h^{-1}(U)\leqslant y\right)\\&\underset{(2)}{=}\left\{\begin{array}{ll}\P(\varnothing)&\text{si }y<0\\\P(U\leqslant h(y))&\text{si }y\geqslant0\end{array}\right.\\&=\left\{\begin{array}{ll}0&\text{si }y<0\\F_U(h(y))&\text{si }y\geqslant0\end{array}\right.\\&\underset{(3)}{=}\left\{\begin{array}{ll}0&\text{si }y<0\\h(y)&\text{si }y\geqslant0\end{array}\right.\\&\underset{(4)}{=}F_X(y)\end{aligned}$$
+$(1)$ : comme $U$ suit la loi $\mathcal{U}([0,1[)$, $U(\Omega)=[0,1[$ et $\forall t\in[0,1[,\ h^{-1}(t)=\dfrac t{1-t}$
+$(2)$ : car $h$ réalise une bijection strictement croissante de $\R_+$ sur $[0,1[$ de réciproque $h^{-1}$ (qui est en particulier à valeurs dans $\R_+$)
+$(3)$ : comme $U$ suit la loi $\mathcal{U}([0,1[)$, $\forall t\in[0,1],\ F_U(t)=t$, par théorème. De plus, $\forall y\geqslant0,\ h(y)\in[0,1[$.
+$(4)$ : par définition de $h$ et d'après 2) (b)
+
+Ainsi :
+$$F_X=F_Y$$
+Donc, les variables aléatoires $X$ et $Y$ ont la même fonction de répartition.
+Or, __la fonction de répartition caractérise la loi.__
+Donc, [[$X$ et $Y$ suivent la même loi.]]`,
+    },
+    {
+      id: 'simuler-variable-densite-meme-loi',
+      ajoute: '2026-12-13',
+      domaine: 'probabilites',
+      chapitre: 'Variables aléatoires à densité',
+      titre: 'Simuler une variable à densité à l\'aide d\'une variable de même loi (Python)',
+      motsCles: ['python', 'simulation', 'rd.random', 'loi uniforme', 'même loi', 'simulX', 'U/(1-U)'],
+      source: 'Concours blanc n° 1 (2024-2025), problème 3, question 9) (c)',
+      corps: String.raw`!! 9) Soit $U$ une variable définie sur $(\Omega,\mathcal{T},\P)$ suivant la loi $\mathcal{U}([0,1[)$.
+On pose $Y=\dfrac U{1-U}$ et l'on admet que $Y$ est une variable aléatoire définie sur $(\Omega,\mathcal{T},\P)$.
+(b) En déduire que $X$ et $Y$ suivent la même loi.
+(c) **(Python)** Écrire une fonction Python d'entête %%def simulX():%% ne prenant aucun argument et simulant puis renvoyant une réalisation de $X$.
+
+(c) **(Python)** Écrivons une fonction Python d'entête %%def simulX():%% ne prenant aucun argument et simulant puis renvoyant une réalisation de $X$.
+D'après 9) (b), $X$ et $Y$ suivent la même loi.
+Ainsi, simuler une réalisation de $X$ revient à simuler une réalisation de $Y$.
+Or, $Y=\dfrac U{1-U}$ et $U$ suivant la loi $\mathcal{U}([0,1[)$.
+On en déduit alors le script suivant :
+
+%%%
+import numpy.random as rd
+
+def simulY():
+    U = rd.random()
+    return U/(1-U)
+%%%`,
+    },
+    {
       id: 'justifier-chaine-markov',
       ajoute: '2026-12-12',
       domaine: 'probabilites',
       chapitre: 'Chaînes de Markov',
       titre: 'Justifier qu\'une suite de variables aléatoires définit une chaîne de Markov',
       motsCles: ['chaîne de Markov', 'homogène', 'définit une chaîne de Markov', 'propriété de Markov', 'probabilités conditionnelles', 'protocole', 'mobile'],
+      source: 'Concours blanc n° 1 (2024-2025), problème 2, question 7) (a)',
       corps: String.raw`Justifions que $(X_n)_{n\in\N}$ définit une chaîne de Markov.
 
 > • $(X_n)_{n\in\N}$ est, par hypothèse, une suite de variables aléatoires réelles définies sur le même espace probabilisé $(\Omega,\mathcal{T},\P)$.
