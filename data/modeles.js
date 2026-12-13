@@ -3696,6 +3696,32 @@ Donc, par définition de la loi $\mathcal{B}(10;1/8)$,
 [[$$\begin{cases}X(\Omega)=\llbracket0;10\rrbracket\\[4pt]\forall k\in X(\Omega),\ \P([X=k])=\dbinom{10}{k}\left(\dfrac{1}{8}\right)^k\left(\dfrac{7}{8}\right)^{10-k}\end{cases}$$]]`,
     },
     {
+      id: 'schema-uniforme',
+      ajoute: '2026-12-13',
+      domaine: 'probabilites',
+      chapitre: 'Variables aléatoires',
+      titre: 'Reconnaître un schéma uniforme',
+      motsCles: ['loi uniforme', 'équiprobabilité', 'tirage', 'protocole', 'loi usuelle'],
+      corps: String.raw`Par définition de $X$ et du protocole
+$$X(\Omega)=\ent{a}{b}$$
+et par __équiprobabilité lors du tirage__,
+$X$ prend ==chacune des $b-a+1$ valeurs de l'intervalle $\ent{a}{b}$ avec la même probabilité== égale à $p$
+
+Donc, [[$X\hookrightarrow\mathcal{U}(\ent{a}{b})$]]`,
+    },
+    {
+      id: 'schema-geometrique',
+      ajoute: '2026-12-13',
+      domaine: 'probabilites',
+      chapitre: 'Variables aléatoires',
+      titre: 'Reconnaître un schéma géométrique',
+      motsCles: ['loi géométrique', 'rang du premier succès', 'épreuves de Bernoulli', 'indépendance', 'loi usuelle'],
+      corps: String.raw`On reconnaît une loi géométrique
+Par définition, $X$ est égal au rang d'apparition du premier succès suite à un nombre illimité d'épreuves de Bernoulli indépendantes
+et la probabilité de succès à chaque épreuve vaut $p$
+[[$X\hookrightarrow\mathcal{G}(p)$]]`,
+    },
+    {
       id: 'loi-maximum-fonction-repartition',
       ajoute: '2026-11-12',
       modifie: '2026-11-14',
