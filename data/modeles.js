@@ -2912,6 +2912,35 @@ Donc, $\displaystyle\lim_{n\to+\infty}\sum_{k=2}^n\frac1{k\ln(k)}$ existe et n'e
 Donc, [[la série $\displaystyle\sum_{k\geqslant2}\frac1{k\ln(k)}$ est divergente.]]`,
     },
     {
+      id: 'convergence-integrale-impropre-definition',
+      ajoute: '2026-12-13',
+      domaine: 'analyse',
+      chapitre: 'Intégration',
+      titre: 'Montrer qu\'une intégrale impropre converge et donner sa valeur (par définition)',
+      motsCles: ['intégrale impropre', 'converge', 'définition', 'limite', 'impropre qu\'en +∞', 'exp(-t)', 'existe, est finie'],
+      source: 'Cours, exemple 13, 1)',
+      corps: String.raw`1) Montrons que l'intégrale impropre $\displaystyle\int_0^{+\infty}\exp(-t)\,dt$ converge et donnons sa valeur.
+
+||①||On a :
+$$\left\{\begin{array}{l}t\mapsto-t\text{ est continue sur }[0,+\infty[\\\quad\underline{\text{à valeurs dans }\R}\\t\mapsto\exp(t)\text{ est continue sur }\R\end{array}\right.$$
+Donc, par composition,
+$$t\mapsto\exp(-t)\text{ est continue sur }[0,+\infty[.$$
+Donc, l'intégrale $\displaystyle\int_0^{+\infty}\exp(-t)\,dt$ n'est impropre qu'en $+\infty$
+
+||②||Soit $x\geqslant0$
+Alors,
+$$\begin{aligned}&\int_0^x\exp(-t)\,dt\\&=\Big[-\exp(-t)\Big]_{t=0}^{t=x}\\&=-\exp(-x)-(-\exp(0))\\&=-\exp(-x)+1\\&=1-\exp(-x)\end{aligned}$$
+Donc, __$\forall x\geqslant0$__, $\displaystyle\int_0^x\exp(-t)\,dt=1-\exp(-x)$ $(\star)$
+
+On a :
+$$\left\{\begin{array}{l}\lim\limits_{x\to+\infty}(-x)=-\infty\\\lim\limits_{-\infty}\exp=0\end{array}\right.$$
+Donc, par composition, puis produit puis somme,
+$$\begin{aligned}\lim_{x\to+\infty}(1-\exp(-x))&=1+(-1)\times0\\&=1\end{aligned}$$
+Donc, d'après $(\star)$
+$\displaystyle\lim_{x\to+\infty}\int_0^x\exp(-t)\,dt$ existe, est finie et vaut $1$.
+Donc, [[l'intégrale $\displaystyle\int_0^{+\infty}\exp(-t)\,dt$ converge de valeur $1$.]]`,
+    },
+    {
       id: 'positivite-integrale-impropre',
       ajoute: '2026-12-11',
       domaine: 'analyse',
