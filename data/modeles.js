@@ -4290,7 +4290,7 @@ Dans ce qui suit, on considère une variable aléatoire à densité $X$ définie
 
 7) (a) Justifions que, pour tout $x\geqslant0$, $\displaystyle\int_{-\infty}^xf(t)\,dt$ converge et préciser sa valeur.
 Soit $x\geqslant0$.
-D'après 1), $f$ est une densité de probabilité.
+D'après 6), $f$ est une densité de probabilité.
 Donc, $\displaystyle\int_{-\infty}^xf(t)\,dt$ converge, et __la relation de Chasles__ $(\star)$ donne (les intégrales impropres mises en jeu étant convergentes) :
 $$\begin{aligned}&\int_{-\infty}^xf(t)\,dt\\&=\int_{-\infty}^0f(t)\,dt+\int_0^xf(t)\,dt\quad(\star)\\&\underset{(1)}{=}\int_{-\infty}^00\,dt+\int_0^x\frac1{(t+1)^2}\,dt\\&=0+\int_0^x\frac1{(t+1)^2}\,dt\\&=\left[-\frac1{1+t}\right]_{t=0}^{t=x}\\&=-\frac1{1+x}+1\\&=1-\frac1{1+x}\end{aligned}$$
 $(1)$ : comme $x\geqslant0$, $[0,x]\subset\R_+$, et on utilise alors la définition de $f$
@@ -4310,7 +4310,7 @@ Ainsi :
 $$\begin{aligned}F_X(x)&=\int_{-\infty}^xf(t)\,dt\\&=\int_{-\infty}^x0\,dt\\&=0\end{aligned}$$
 
 > • **2ème cas** : $x\geqslant0$
-Alors, d'après 2) (a) :
+Alors, d'après 7) (a) :
 $$F_X(x)=\int_{-\infty}^xf(t)\,dt=1-\frac1{1+x}$$
 
 Ainsi, [[$\forall x\in\R,\ F_X(x)=\left\{\begin{array}{ll}0&\text{si }x<0\\1-\dfrac1{1+x}&\text{si }x\geqslant0\end{array}\right.$]]`,
@@ -4332,7 +4332,7 @@ On considère une variable aléatoire à densité $X$ définie sur un espace pro
 8) (a) Étudions la nature de l'intégrale impropre $\displaystyle\int_0^{+\infty}tf(t)\,dt$.
 $t\mapsto tf(t)$ étant continue par morceaux sur $[0,+\infty[$ en tant que produit de deux telles fonctions, l'intégrale $\displaystyle\int_0^{+\infty}tf(t)\,dt$ n'est impropre qu'en $+\infty$.
 Nous avons :
-$$\forall t\in\in\R_+,\ tf(t)=t\frac1{(1+t)^2}$$
+$$\forall t\in\R_+,\ tf(t)=t\frac1{(1+t)^2}$$
 Or, $t\mapsto t+1$ est une fonction polynomiale de monôme dominant $t\mapsto t$.
 Donc, par théorème :
 $$t+1\underset{t\to+\infty}{\sim}t$$
@@ -4352,7 +4352,7 @@ si et seulement si $\displaystyle\int_0^{+\infty}tf(t)\,dt$ converge $(2)$
 $(1)$ : car $\forall t\in\R_-^*,\ tf(t)=t\times0=0$
 $(2)$ : par positivité de l'intégrande sur $\R_+$ : $\forall t\in\R_+,\ tf(t)\geqslant0$
 
-Or, d'après 3) (a), $\displaystyle\int_0^{+\infty}tf(t)\,dt$ diverge, et ne converge donc pas.
+Or, d'après 8) (a), $\displaystyle\int_0^{+\infty}tf(t)\,dt$ diverge, et ne converge donc pas.
 En vertu des équivalences précédentes, on en déduit que [[$X$ ne possède pas d'espérance.]]`,
     },
     {
@@ -4379,7 +4379,7 @@ $$\begin{aligned}F_Y(y)&=\P(Y\leqslant y)\\&=\P\left(\frac U{1-U}\leqslant y\rig
 $(1)$ : comme $U$ suit la loi $\mathcal{U}([0,1[)$, $U(\Omega)=[0,1[$ et $\forall t\in[0,1[,\ h^{-1}(t)=\dfrac t{1-t}$
 $(2)$ : car $h$ réalise une bijection strictement croissante de $\R_+$ sur $[0,1[$ de réciproque $h^{-1}$ (qui est en particulier à valeurs dans $\R_+$)
 $(3)$ : comme $U$ suit la loi $\mathcal{U}([0,1[)$, $\forall t\in[0,1],\ F_U(t)=t$, par théorème. De plus, $\forall y\geqslant0,\ h(y)\in[0,1[$.
-$(4)$ : par définition de $h$ et d'après 2) (b)
+$(4)$ : par définition de $h$ et d'après 7) (b)
 
 Ainsi :
 $$F_X=F_Y$$
@@ -4409,7 +4409,7 @@ On en déduit alors le script suivant :
 %%%
 import numpy.random as rd
 
-def simulY():
+def simulX():
     U = rd.random()
     return U/(1-U)
 %%%`,
